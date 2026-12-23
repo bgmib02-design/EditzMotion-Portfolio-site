@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tanmay Deolapure — EditzMotion</title>
+    <meta
+      name="description"
+      content="Navi Mumbai graphic designer and video editor Tanmay Deolapure. Selected posters, packaging, product animation and 3D work."
+    />
+    <link rel="stylesheet" href="vendor/utilities.css" />
+    <link rel="stylesheet" href="FlexCarousel.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body id="home">
+    <header class="wrap">
+      <a class="brand" href="#home">EditzMotion<span>.</span></a>
+      <nav id="nav">
+        <a href="#projects">Design</a><a href="#motion">Motion</a> <a href="#studio">3D &amp; Covers</a
+        ><a href="#about">About</a><a href="#services">Services</a>
+      </nav>
+      <a class="pill" href="#contact">Get in touch<i class="arrow" aria-hidden="true"></i></a>
+      <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    </header>
+    <main>
+      <section class="wrap hero">
+        <h1>Tanmay<br /><span class="metallic-title">Deolapure</span></h1>
+        <div class="intro">
+          <div class="byline">
+            <p>Graphic designer<br />&amp; video editor</p>
+            <span>Navi Mumbai, IN</span>
+            <a class="circle" href="#projects" aria-label="View selected projects">↓</a>
+          </div>
+          <button class="feature" data-film="seiko" aria-label="Play Seiko Sumo product animation">
+            <img
+              src="media/seiko.jpg"
+              width="640"
+              height="360"
+              alt="Seiko Sumo watch in black and red"
+            />
+            <span>Play film</span>
+          </button>
+          <div class="pitch">
+            <p>I design posters, edit videos and bring products to life in 3D.</p>
+            <a
+              href="https://drive.google.com/file/d/1b1j-LsCKx7rK6X9mFFm15JSQYHlD-634/view"
+              target="_blank"
+              rel="noopener"
+              >Full showreel<i class="arrow" aria-hidden="true"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block-space" id="projects">
+        <div class="heading">
+          <h2>Graphic design</h2>
+          <span>01 / Drag to browse</span>
+        </div>
+        <div id="carousel"></div>
+        <div id="design-list" class="choices"></div>
+      </section>
+      <section class="wrap block-space" id="motion">
+        <div class="heading">
+          <h2>In motion</h2>
+          <span>02 / Five films</span>
+        </div>
+        <div id="wheel"></div>
+        <div id="films" class="choices"></div>
+      </section>
+      <section class="wrap block-space" id="studio">
+        <div class="heading">
+          <h2>3D &amp; covers</h2>
+          <span>03 / Stills</span>
+        </div>
+        <div class="gallery" id="stills"></div>
+      </section>
+      <section class="relative w-full bg-[#0D0D0D] text-white" id="about" style="min-height: 200vh">
+        <div
+          class="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col items-center justify-start z-10"
+        >
+          <div
+            id="sem-bg-img"
+            class="absolute inset-0 z-0 h-full w-full pointer-events-none transition-opacity duration-150 ease-out"
+            style="will-change: opacity; transform: translateZ(0)"
+          >
+            <img
+              src="media/interior.webp"
+              alt="Interior lighting study"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-black/25"></div>
+          </div>
+          <div
+            class="container mx-auto flex flex-col items-center justify-start relative z-10 w-full h-full"
+          >
+            <div class="flex flex-col items-center justify-center w-full h-[100dvh] relative">
+              <div
+                id="sem-media-container"
+                class="absolute z-0 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-2xl overflow-hidden shadow-2xl transition-none bg-[#07090E]"
+                style="
+                  width: 300px;
+                  height: 400px;
+                  max-width: 95vw;
+                  max-height: 85vh;
+                  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9);
+                  border: 1px solid rgba(255, 255, 255, 0.35);
+                  will-change: width, height;
+                  backface-visibility: hidden;
+                "
+              >
+                <div
+                  class="relative w-full h-full overflow-hidden rounded-xl flex items-center justify-center bg-[#07090E]"
+                >
+                  <img
+                    id="sem-media-img"
+                    src="media/lounge.webp"
+                    alt="Living room rendered in Maya"
+                    class="w-full h-full object-cover rounded-xl transition-none"
+                    style="
+                      transform: scale(1.02) translateZ(0);
+                      transform-origin: center;
+                      backface-visibility: hidden;
+                    "
+                  />
+                  <img
+                    id="sem-media-blur"
+                    src="media/lounge.webp"
+                    alt=""
+                    aria-hidden="true"
+                    class="absolute inset-0 w-full h-full object-cover rounded-xl transition-none pointer-events-none"
+                    style="
+                      filter: blur(18px);
+                      transform: scale(1.08) translateZ(0);
+                      transform-origin: center;
+                      opacity: 1;
+                      will-change: opacity;
+                      backface-visibility: hidden;
+                    "
+                  />
+                  <div
+                    id="sem-media-overlay"
+                    class="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black/85 rounded-xl transition-opacity duration-150 pointer-events-none"
+                  ></div>
+                  <div
+                    id="sem-media-content"
+                    class="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-7 md:p-9 pointer-events-none opacity-0 transition-all duration-300 select-none"
+                  >
+                    <div
+                      class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/10 pb-3"
+                    >
+                      <h3
+                        class="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-tight text-white max-w-xl"
+                      >
+                        Tanmay Deolapure / Graphic designer &amp; video editor
+                      </h3>
+                      <span
+                        class="text-[10px] font-mono tracking-wider uppercase text-neutral-400 shrink-0"
+                      >
+                        Navi Mumbai, India
+                      </span>
+                    </div>
+                    <div class="flex-1 pointer-events-none"></div>
+                    <div
+                      class="pt-3 border-t border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4"
+                    >
+                      <div class="max-w-xl space-y-2">
+                        <div class="flex items-center gap-2.5">
+                          <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-300"
+                            >Tools</span
+                          >
+                          <div class="h-px bg-white/15 w-6"></div>
+                          <span class="text-[10px] font-mono tracking-widest uppercase text-neutral-400"
+                            >Photoshop · After Effects · Premiere Pro · Maya</span
+                          >
+                        </div>
+                        <p
+                          class="text-xs sm:text-[12px] font-medium leading-relaxed tracking-wider uppercase text-neutral-300"
+                        >
+                          I work under the name EditzMotion. I design posters and packaging, edit videos
+                          and animate products in 3D. The room behind this text is one of my lighting
+                          studies in Maya.
+                        </p>
+                      </div>
+                      <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0">
+                        <a
+                          href="mailto:tanmayd0955@gmail.com"
+                          class="pointer-events-auto px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition-all duration-200 inline-flex items-center gap-2"
+                        >
+                          <span>GET IN TOUCH</span>
+                          <svg
+                            class="w-3.5 h-3.5 text-black"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              d="M14 5l7 7m0 0l-7 7m7-7H3"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            ></path>
+                          </svg>
+                        </a>
+                        <a
+                          href="#services"
+                          class="pointer-events-auto px-5 py-2.5 rounded-full border border-neutral-500 hover:border-white text-white text-xs font-bold tracking-wider uppercase transition-all duration-200"
+                        >
+                          SERVICES
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-col items-center text-center relative z-10 mt-4 pointer-events-none"
+                >
+                  <p
+                    id="sem-date"
+                    class="text-xl md:text-2xl text-neutral-300 font-semibold tracking-wider uppercase transition-none drop-shadow"
+                  >
+                    EDITZMOTION
+                  </p>
+                  <p
+                    id="sem-scroll-prompt"
+                    class="text-neutral-400 font-medium text-xs tracking-widest uppercase transition-none mt-1 drop-shadow"
+                  >
+                    SCROLL TO EXPAND
+                  </p>
+                </div>
+              </div>
+              <div
+                class="flex items-center justify-center text-center gap-2 sm:gap-4 w-full relative z-10 pointer-events-none flex-col"
+                style="will-change: transform; backface-visibility: hidden"
+              >
+                <h2
+                  id="sem-title-first"
+                  class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight transition-none drop-shadow-2xl"
+                  style="will-change: transform, opacity"
+                >
+                  ABOUT
+                </h2>
+                <h2
+                  id="sem-title-rest"
+                  class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight transition-none drop-shadow-2xl"
+                  style="will-change: transform, opacity"
+                >
+                  ME
+                </h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block-space" id="services">
+        <div class="heading">
+          <h2>Services</h2>
+          <span>04 / EditzMotion</span>
+        </div>
+        <details open>
+          <summary>Graphic design</summary>
+          <p>Product posters, social campaigns, packaging mockups and YouTube thumbnails.</p>
+        </details>
+        <details>
+          <summary>Video editing</summary>
+          <p>
+            Short-form reels, promotional films and YouTube edits with colour correction and sound
+            design.
+          </p>
+        </details>
+        <details>
+          <summary>Motion graphics &amp; 3D</summary>
+          <p>Animated product reveals, title sequences, 3D renders and compositing.</p>
+        </details>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <a class="talk" href="mailto:tanmayd0955@gmail.com"
+          >Let’s talk<i class="arrow" aria-hidden="true"></i
+        ></a>
+        <a href="mailto:tanmayd0955@gmail.com">tanmayd0955@gmail.com</a>
+        <div class="heading"><span>© Tanmay Deolapure</span><a href="#home">Back to top ↑</a></div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="caption">
+      <div class="viewer-bar">
+        <h3 id="caption"></h3>
+        <button aria-label="Close preview">Close ×</button>
+      </div>
+      <div id="preview"></div>
+    </dialog>
+  </body>
+</html>
