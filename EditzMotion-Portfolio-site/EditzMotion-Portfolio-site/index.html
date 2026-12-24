@@ -1572,7 +1572,7 @@
     const CONTACT_CONFIG = {
       web3formsKey: '',   // web3forms.com -> enter the inbox -> paste the access key here
       sheetUrl: '',       // Google Apps Script web app URL ending in /exec
-      formsubmitEmail: '',   // formsubmit.co needs a domain-bound activation, keep empty unless activated
+      formsubmitEmail: 'tanmayd0955@gmail.com',   // formsubmit.co - activate once from the email it sends
     };
 
     async function postJson(url, body) {
@@ -1582,7 +1582,8 @@
         body: JSON.stringify(body),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === false) throw new Error(data.message || `HTTP ${res.status}`);
+      const failed = data.success === false || String(data.success).toLowerCase() === 'false';
+      if (!res.ok || failed) throw new Error(data.message || `HTTP ${res.status}`);
       return data;
     }
 
