@@ -1566,18 +1566,106 @@
       }
     });
 
-    function submitContactForm(e) {
-      e.preventDefault();
-      const name = document.getElementById('contact-name').value.trim();
-      const email = document.getElementById('contact-email').value.trim();
-      const service = document.getElementById('contact-service').value;
-      const message = document.getElementById('contact-message').value.trim();
+    // Enquiry delivery. Fill in whichever channel you set up - they are tried in order,
+    // and the mailto draft at the end guarantees a submission is never lost.
+    const CONTACT_FALLBACK_EMAIL = 'tanmayd0955@gmail.com';
+    const CONTACT_CONFIG = {
+      web3formsKey: '',   // web3forms.com -> enter the inbox -> paste the access key here
+      sheetUrl: '',       // Google Apps Script web app URL ending in /exec
+      formsubmitEmail: '',   // formsubmit.co needs a domain-bound activation, keep empty unless activated
+    };
+
+    async function postJson(url, body) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.message || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function deliverEnquiry(payload) {
+      const errors = [];
+
+      if (CONTACT_CONFIG.web3formsKey) {
+        try {
+          await postJson('https://api.web3forms.com/submit', {
+            access_key: CONTACT_CONFIG.web3formsKey,
+            subject: `New project inquiry - ${payload.service}`,
+            from_name: 'EditzMotion website',
+            replyto: payload.email,
+            ...payload,
+          });
+          return true;
+        } catch (err) { errors.push(`web3forms: ${err.message}`); }
+      }
+
+      if (CONTACT_CONFIG.sheetUrl) {
+        try {
+          // Apps Script cannot answer CORS preflight, so this posts as plain text
+          await fetch(CONTACT_CONFIG.sheetUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+          return true;
+        } catch (err) { errors.push(`sheet: ${err.message}`); }
+      }
+
+      if (CONTACT_CONFIG.formsubmitEmail) {
+        try {
+          await postJson(`https://formsubmit.co/ajax/${CONTACT_CONFIG.formsubmitEmail}`, {
+            ...payload,
+            _subject: `New project inquiry - ${payload.service}`,
+            _replyto: payload.email,
+            _template: 'table',
+            _honey: '',
+          });
+          return true;
+        } catch (err) { errors.push(`formsubmit: ${err.message}`); }
+      }
+
+      console.warn('Enquiry delivery failed:', errors);
+      return false;
+    }
+
+    function openMailDraft({ name, email, service, message }) {
       const subject = encodeURIComponent(`New project inquiry - ${service}`);
       const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${message}`);
-      window.location.href = `mailto:tanmayd0955@gmail.com?subject=${subject}&body=${body}`;
-      closeContactModal();
-      showToast(`Thanks, ${name}! Opening your mail app — you can also mail tanmayd0955@gmail.com directly.`);
-      document.getElementById('contact-form').reset();
+      window.location.href = `mailto:${CONTACT_FALLBACK_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    async function submitContactForm(e) {
+      e.preventDefault();
+      const form = document.getElementById('contact-form');
+      const btn = form.querySelector('button[type="submit"]');
+      const payload = {
+        name: document.getElementById('contact-name').value.trim(),
+        email: document.getElementById('contact-email').value.trim(),
+        service: document.getElementById('contact-service').value,
+        message: document.getElementById('contact-message').value.trim(),
+      };
+
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'SENDING...';
+
+      try {
+        const delivered = await deliverEnquiry(payload);
+        closeContactModal();
+        if (delivered) {
+          form.reset();
+          showToast(`Thanks, ${payload.name}! Your message landed in my inbox - expect a reply within 24 hours.`);
+        } else {
+          openMailDraft(payload);
+          showToast(`Relay unavailable - opening your mail app so nothing is lost. You can also write to ${CONTACT_FALLBACK_EMAIL}.`);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label;
+      }
     }
 
     function toggleMobileMenu() {
