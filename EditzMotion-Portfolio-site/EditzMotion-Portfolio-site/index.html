@@ -1280,18 +1280,22 @@
         <button onclick="closeContactModal()" class="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-600 hover:border-black hover:text-black">✕</button>
       </div>
       
-      <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-4">
+      <form id="contact-form" method="POST" target="contact-sink" onsubmit="submitContactForm(event)" class="space-y-4">
+        <input type="hidden" name="_subject" value="New project inquiry - EditzMotion">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Your Name</label>
-          <input type="text" id="contact-name" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm">
+          <input type="text" id="contact-name" name="name" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Email Address</label>
-          <input type="email" id="contact-email" required placeholder="john@company.com" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm">
+          <input type="email" id="contact-email" name="email" required placeholder="john@company.com" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Service Required</label>
-          <select id="contact-service" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm bg-white">
+          <select id="contact-service" name="service" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm bg-white">
             <option value="Poster Design">Poster Design</option>
             <option value="Video Editing">Video Editing</option>
             <option value="3D & VFX">3D &amp; VFX</option>
@@ -1301,12 +1305,13 @@
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Message</label>
-          <textarea id="contact-message" rows="3" required placeholder="Tell me about your project, goals, and timeline..." class="w-full px-4 py-2 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm"></textarea>
+          <textarea id="contact-message" name="message" rows="3" required placeholder="Tell me about your project, goals, and timeline..." class="w-full px-4 py-2 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm"></textarea>
         </div>
         <button type="submit" class="w-full py-3 bg-black text-white rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-neutral-800 transition">
           SEND MESSAGE
         </button>
       </form>
+      <iframe name="contact-sink" id="contact-sink" title="contact-sink" style="display:none"></iframe>
     </div>
   </div>
 
@@ -1570,21 +1575,42 @@
     // and the mailto draft at the end guarantees a submission is never lost.
     const CONTACT_FALLBACK_EMAIL = 'tanmayd0955@gmail.com';
     const CONTACT_CONFIG = {
-      web3formsKey: '',   // web3forms.com -> enter the inbox -> paste the access key here
-      sheetUrl: '',       // Google Apps Script web app URL ending in /exec
-      formsubmitEmail: 'tanmayd0955@gmail.com',   // formsubmit.co - activate once from the email it sends
+      sheetUrl: '',        // Google Apps Script web app URL ending in /exec
+      web3formsKey: '',    // web3forms.com -> enter the inbox -> paste the access key here
+      formsubmitEmail: 'tanmayd0955@gmail.com',
     };
 
-    async function postJson(url, body) {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json().catch(() => ({}));
-      const failed = data.success === false || String(data.success).toLowerCase() === 'false';
-      if (!res.ok || failed) throw new Error(data.message || `HTTP ${res.status}`);
-      return data;
+    async function postJson(url, body, { plain = false, timeout = 12000 } = {}) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: plain
+            ? { 'Content-Type': 'text/plain;charset=utf-8' }
+            : { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body),
+          signal: controller.signal,
+        });
+        const data = await res.json().catch(() => ({}));
+        const failed = data.success === false || String(data.success).toLowerCase() === 'false';
+        if (!res.ok || failed) throw new Error(data.message || `HTTP ${res.status}`);
+        return data;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // Classic POST into a hidden iframe - survives ad blockers, CORS blocks and API outages
+    function postViaNativeForm(payload) {
+      const form = document.getElementById('contact-form');
+      if (!CONTACT_CONFIG.formsubmitEmail) return false;
+      form.action = `https://formsubmit.co/${CONTACT_CONFIG.formsubmitEmail}`;
+      form.method = 'POST';
+      form.target = 'contact-sink';
+      form.elements._subject.value = `New project inquiry - ${payload.service}`;
+      form.submit();
+      return true;
     }
 
     async function deliverEnquiry(payload) {
@@ -1606,11 +1632,7 @@
       if (CONTACT_CONFIG.sheetUrl) {
         try {
           // Apps Script cannot answer CORS preflight, so this posts as plain text
-          await fetch(CONTACT_CONFIG.sheetUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload),
-          });
+          await postJson(CONTACT_CONFIG.sheetUrl, payload, { plain: true });
           return true;
         } catch (err) { errors.push(`sheet: ${err.message}`); }
       }
@@ -1659,9 +1681,12 @@
         if (delivered) {
           form.reset();
           showToast(`Thanks, ${payload.name}! Your message landed in my inbox - expect a reply within 24 hours.`);
+        } else if (postViaNativeForm(payload)) {
+          form.reset();
+          showToast(`Thanks, ${payload.name}! Message sent - I'll reply within 24 hours.`);
         } else {
           openMailDraft(payload);
-          showToast(`Relay unavailable - opening your mail app so nothing is lost. You can also write to ${CONTACT_FALLBACK_EMAIL}.`);
+          showToast(`Opening your mail app so nothing is lost - you can also write to ${CONTACT_FALLBACK_EMAIL}.`);
         }
       } finally {
         btn.disabled = false;
