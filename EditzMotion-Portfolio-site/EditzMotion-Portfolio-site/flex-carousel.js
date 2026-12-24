@@ -1,4 +1,58 @@
-import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from './vendor/ogl.js';
+import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 'https://esm.sh/ogl@1.0.11';
+
+export const photo = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=max`;
+
+export const DEFAULT_ITEMS = [
+  {
+    src: 'media/trust.webp',
+    alt: 'Trust film poster',
+    title: 'Trust',
+    subtitle: 'Short Film Key Art',
+    description: 'Monochrome key art for the short film Trust - portrait grade, film grain and a clean titular type lockup.'
+  },
+  {
+    src: 'media/pizza.webp',
+    alt: 'Tomato Delight Pizza creative',
+    title: 'Tomato Delight',
+    subtitle: 'Food Social Creative',
+    description: 'Social creative for a pizza kitchen - cut-out product, offset colour blocks and hand-set display type.'
+  },
+  {
+    src: 'media/burger.webp',
+    alt: 'Double cheese burger campaign',
+    title: 'Double Cheese',
+    subtitle: 'Food Campaign Key Visual',
+    description: 'Campaign key visual built around a studio-shot burger comped into a skyline plate with a warm grade.'
+  },
+  {
+    src: 'media/kenzo.webp',
+    alt: 'Kenzo Fitness campaign',
+    title: 'Kenzo Fitness',
+    subtitle: 'Fitness Brand Campaign',
+    description: 'Fitness campaign creative - hard light, contrast grade and a bold numeric type system for the offer.'
+  },
+  {
+    src: 'media/chocolate.webp',
+    alt: 'Chocolate product ad',
+    title: 'Chocolate',
+    subtitle: 'Product Ad',
+    description: 'Product ad with melted chocolate macro, splash comp and a rich grade built for retail and reels.'
+  },
+  {
+    src: 'media/cake.webp',
+    alt: 'Birthday cake creative',
+    title: 'Birthday Cake',
+    subtitle: 'Celebration Creative',
+    description: 'Celebration creative - pastel palette, soft shadows and playful display type for a bakery menu push.'
+  },
+  {
+    src: 'media/identity.webp',
+    alt: 'Brand identity poster',
+    title: 'CS Identity',
+    subtitle: 'Brand Identity Poster',
+    description: 'Identity poster for a creative studio - strict grid, monogram mark and an editorial type hierarchy.'
+  }
+];
 
 export const BEND_PRESETS = {
   liquid: {
@@ -11,7 +65,7 @@ export const BEND_PRESETS = {
     curl: 'twist',
     dispersion: 0.45,
     liquid: 0,
-    followCursor: false,
+    followCursor: false
   },
   ribbon: {
     lensWidth: 0.8,
@@ -23,7 +77,7 @@ export const BEND_PRESETS = {
     curl: 'twist',
     dispersion: 0.4,
     liquid: 0,
-    followCursor: false,
+    followCursor: false
   },
   vortex: {
     lensWidth: 0.7,
@@ -35,7 +89,7 @@ export const BEND_PRESETS = {
     curl: 'twist',
     dispersion: 0.5,
     liquid: 0,
-    followCursor: false,
+    followCursor: false
   },
   arch: {
     lensWidth: 0.8,
@@ -47,8 +101,8 @@ export const BEND_PRESETS = {
     curl: 'rise',
     dispersion: 0.4,
     liquid: 0,
-    followCursor: false,
-  },
+    followCursor: false
+  }
 };
 
 const FIT_ASPECT = { portrait: 0.75, square: 1, landscape: 4 / 3 };
@@ -200,7 +254,7 @@ void main() {
 export function initFlexCarousel(container, options = {}) {
   if (!container) return;
 
-  const items = options.items;
+  const items = options.items && options.items.length ? options.items : DEFAULT_ITEMS;
   const presetKey = options.preset || 'liquid';
   const base = BEND_PRESETS[presetKey] || BEND_PRESETS.liquid;
   const pick = (val, key) => (val !== undefined && val !== null ? val : base[key]);
@@ -226,14 +280,11 @@ export function initFlexCarousel(container, options = {}) {
     autoplay: options.autoplay !== undefined ? options.autoplay : false,
     interval: options.interval || 4,
     captureWheel: options.captureWheel !== undefined ? options.captureWheel : true,
-    captions: options.captions !== undefined ? options.captions : true,
+    captions: options.captions !== undefined ? options.captions : true
   };
 
   container.className = `flex-carousel ${options.className || ''}`.trim();
-  container.style.setProperty(
-    '--flex-carousel-half',
-    `${Math.min(Math.max(settings.cardHeight, 0.05), 1) * 50}%`,
-  );
+  container.style.setProperty('--flex-carousel-half', `${Math.min(Math.max(settings.cardHeight, 0.05), 1) * 50}%`);
   container.setAttribute('role', 'region');
   container.setAttribute('aria-roledescription', 'carousel');
   container.setAttribute('aria-label', 'Image carousel');
@@ -269,11 +320,7 @@ export function initFlexCarousel(container, options = {}) {
       </span>
     `;
 
-    const makeDigits = () =>
-      '0123456789'
-        .split('')
-        .map((n) => `<span>${n}</span>`)
-        .join('');
+    const makeDigits = () => '0123456789'.split('').map(n => `<span>${n}</span>`).join('');
     captionEl.querySelector('.reel-1').innerHTML = makeDigits();
     captionEl.querySelector('.reel-2').innerHTML = makeDigits();
 
@@ -326,7 +373,7 @@ export function initFlexCarousel(container, options = {}) {
     alpha: true,
     premultipliedAlpha: true,
     antialias: false,
-    depth: false,
+    depth: false
   });
   const gl = renderer.gl;
   if (!renderer.isWebgl2) {
@@ -358,8 +405,8 @@ export function initFlexCarousel(container, options = {}) {
       uReady: { value: 0 },
       uShift: { value: 0 },
       uDpr: { value: 1 },
-      uPlaceholder: { value: [0.5, 0.5, 0.5] },
-    },
+      uPlaceholder: { value: [0.5, 0.5, 0.5] }
+    }
   });
   cardProgram.setBlendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const cardMesh = new Mesh(gl, { geometry: new Plane(gl), program: cardProgram });
@@ -369,7 +416,7 @@ export function initFlexCarousel(container, options = {}) {
     height: 2,
     depth: false,
     minFilter: gl.LINEAR_MIPMAP_LINEAR,
-    magFilter: gl.LINEAR,
+    magFilter: gl.LINEAR
   });
 
   const lensUniforms = {
@@ -386,7 +433,7 @@ export function initFlexCarousel(container, options = {}) {
     uCurl: { value: 0 },
     uDispersion: { value: 0 },
     uStrength: { value: 0 },
-    uSceneAlpha: { value: 0 },
+    uSceneAlpha: { value: 0 }
   };
   const lensMesh = new Mesh(gl, {
     geometry: new Triangle(gl),
@@ -395,8 +442,8 @@ export function initFlexCarousel(container, options = {}) {
       fragment: lensFragment,
       uniforms: lensUniforms,
       depthTest: false,
-      depthWrite: false,
-    }),
+      depthWrite: false
+    })
   });
 
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -441,7 +488,7 @@ export function initFlexCarousel(container, options = {}) {
     startPos: 0,
     dragging: false,
     touch: false,
-    samples: [],
+    samples: []
   };
   const introState = { kind: 'none', t: 0, running: false, done: false, readyAt: 0 };
   const focus = { index: -1, pending: -1, t: 0, v: 0, target: 0 };
@@ -452,7 +499,7 @@ export function initFlexCarousel(container, options = {}) {
       generateMipmaps: true,
       minFilter: gl.LINEAR_MIPMAP_LINEAR,
       magFilter: gl.LINEAR,
-      anisotropy,
+      anisotropy
     });
     const slot = {
       item,
@@ -464,7 +511,7 @@ export function initFlexCarousel(container, options = {}) {
       ready: 0,
       color: [0.5, 0.5, 0.5],
       image: [1, 1],
-      dispose: () => {},
+      dispose: () => {}
     };
     const image = new Image();
     image.crossOrigin = 'anonymous';
@@ -489,7 +536,7 @@ export function initFlexCarousel(container, options = {}) {
             avg[1] += data[i + 1];
             avg[2] += data[i + 2];
           }
-          slot.color = avg.map((v) => v / 64 / 255);
+          slot.color = avg.map(v => v / 64 / 255);
         }
       } catch {
         slot.color = [0.5, 0.5, 0.5];
@@ -514,7 +561,7 @@ export function initFlexCarousel(container, options = {}) {
   };
 
   const setItems = (next) => {
-    slots.forEach((slot) => slot.dispose());
+    slots.forEach(slot => slot.dispose());
     slots = next.map(loadSlot);
     activeIndex = -1;
     layout = null;
@@ -532,7 +579,7 @@ export function initFlexCarousel(container, options = {}) {
   const metrics = (s) => {
     const cardH = Math.max(24, s.cardHeight * height);
     const fixed = FIT_ASPECT[s.fit];
-    const widths = slots.map((slot) => (fixed || slot.aspect) * cardH);
+    const widths = slots.map(slot => (fixed || slot.aspect) * cardH);
     const centers = [];
     let cursor = 0;
     for (let i = 0; i < widths.length; i++) {
@@ -631,19 +678,19 @@ export function initFlexCarousel(container, options = {}) {
     const kind = introState.kind;
     if (kind === 'rise') {
       e.strength = easeInOut((t - 0.3) / 0.65);
-      e.card = (rel) => {
+      e.card = rel => {
         const delay = Math.min(Math.abs(rel) / (width * 0.6), 1) * 0.34;
         const local = clamp01((t - delay) / 0.6);
         return {
           alpha: clamp01(local * 4),
           x: 0,
           y: (1 - easeOutQuint(local)) * height * 0.62,
-          scale: 0.5 + 0.5 * easeInOut((local - 0.18) / 0.82),
+          scale: 0.5 + 0.5 * easeInOut((local - 0.18) / 0.82)
         };
       };
     } else if (kind === 'bloom') {
       e.strength = easeInOut((t - 0.2) / 0.8);
-      e.card = (rel) => {
+      e.card = rel => {
         const delay = Math.min(Math.abs(rel) / (width * 0.6), 1) * 0.25;
         const local = easeOut((t - delay) / 0.55);
         return { alpha: local, x: 0, y: 0, scale: 0.92 + 0.08 * local };
@@ -653,7 +700,7 @@ export function initFlexCarousel(container, options = {}) {
       e.strength = easeOut((t - 0.55) / 0.45);
     } else if (kind === 'deal') {
       e.strength = easeOut((t - 0.45) / 0.5);
-      e.card = (rel) => {
+      e.card = rel => {
         const spread = Math.min(Math.abs(rel) / (width * 0.6), 1) * 0.3;
         const local = easeOut((t - 0.12 - spread) / 0.5);
         return { alpha: easeOut((t - spread) / 0.12), x: -rel * (1 - local), y: 0, scale: 1 };
@@ -688,10 +735,7 @@ export function initFlexCarousel(container, options = {}) {
     height = Math.max(1, container.clientHeight);
     renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
     renderer.setSize(width, height);
-    target.setSize(
-      Math.max(2, Math.round(width * renderer.dpr)),
-      Math.max(2, Math.round(height * renderer.dpr)),
-    );
+    target.setSize(Math.max(2, Math.round(width * renderer.dpr)), Math.max(2, Math.round(height * renderer.dpr)));
     lensUniforms.tScene.value = target.texture;
     dirty = true;
     start();
@@ -726,7 +770,7 @@ export function initFlexCarousel(container, options = {}) {
     layout = m;
 
     if (!introState.running && !introState.done) {
-      const allSettled = slots.every((slot) => slot.loaded || slot.failed);
+      const allSettled = slots.every(slot => slot.loaded || slot.failed);
       if (allSettled || now - introState.readyAt > 3500) {
         goal = snapPoint(m, goal);
         pos = goal;
@@ -821,8 +865,7 @@ export function initFlexCarousel(container, options = {}) {
     if (Math.abs(deform) > 0.0005 || Math.abs(deformVel) > 0.005) animating = true;
 
     const focusStiffness = 64;
-    focus.v +=
-      (focusStiffness * (focus.target - focus.t) - 2 * Math.sqrt(focusStiffness) * focus.v) * dt;
+    focus.v += (focusStiffness * (focus.target - focus.t) - 2 * Math.sqrt(focusStiffness) * focus.v) * dt;
     focus.t += focus.v * dt;
     if (Math.abs(focus.target - focus.t) < 0.0005 && Math.abs(focus.v) < 0.001) {
       focus.t = focus.target;
@@ -844,8 +887,7 @@ export function initFlexCarousel(container, options = {}) {
 
     const homeX = width / 2;
     const homeY = height / 2;
-    const follow =
-      s.followCursor && pointer.over && !pointer.dragging && !pointer.touch && focus.target === 0;
+    const follow = s.followCursor && pointer.over && !pointer.dragging && !pointer.touch && focus.target === 0;
     const aimX = follow ? pointer.x : homeX;
     const aimY = follow ? pointer.y : homeY;
     if (!lens.ready) {
@@ -859,10 +901,7 @@ export function initFlexCarousel(container, options = {}) {
     lens.vy += (lensK * (aimY - lens.y) - lensC * lens.vy) * dt;
     lens.x += lens.vx * dt;
     lens.y += lens.vy * dt;
-    if (
-      Math.abs(aimX - lens.x) + Math.abs(aimY - lens.y) > 0.2 ||
-      Math.abs(lens.vx) + Math.abs(lens.vy) > 0.5
-    )
+    if (Math.abs(aimX - lens.x) + Math.abs(aimY - lens.y) > 0.2 || Math.abs(lens.vx) + Math.abs(lens.vy) > 0.5)
       animating = true;
 
     const cardH = m.cardH;
@@ -926,9 +965,7 @@ export function initFlexCarousel(container, options = {}) {
         cardProgram.uniforms.uImage.value = slot.image;
         cardProgram.uniforms.uAlpha.value = draw.alpha;
         cardProgram.uniforms.uReady.value = slot.ready;
-        cardProgram.uniforms.uShift.value = reducedMotion
-          ? 0
-          : Math.max(-1, Math.min(1, draw.rel / (width * 0.75)));
+        cardProgram.uniforms.uShift.value = reducedMotion ? 0 : Math.max(-1, Math.min(1, draw.rel / (width * 0.75)));
         cardProgram.uniforms.uPlaceholder.value = slot.color;
         renderer.render({ scene: cardMesh, target, clear: first });
         first = false;
@@ -937,7 +974,7 @@ export function initFlexCarousel(container, options = {}) {
           x0: draw.x - draw.cw / 2,
           x1: draw.x + draw.cw / 2,
           y0: draw.y - draw.ch / 2,
-          y1: draw.y + draw.ch / 2,
+          y1: draw.y + draw.ch / 2
         });
       }
       if (first) {
@@ -971,8 +1008,7 @@ export function initFlexCarousel(container, options = {}) {
     let nextHover = '';
     if (pointer.over && !pointer.dragging && introState.done && s.focusOnClick) {
       const hit = instances.find(
-        (inst) =>
-          pointer.x >= inst.x0 && pointer.x <= inst.x1 && pointer.y >= inst.y0 && pointer.y <= inst.y1,
+        inst => pointer.x >= inst.x0 && pointer.x <= inst.x1 && pointer.y >= inst.y0 && pointer.y <= inst.y1
       );
       if (focus.target > 0) nextHover = 'close';
       else if (hit) nextHover = 'open';
@@ -1087,7 +1123,7 @@ export function initFlexCarousel(container, options = {}) {
     }
     if (closeFocus()) return;
     const [x, y] = localPoint(e);
-    const hit = instances.find((inst) => x >= inst.x0 && x <= inst.x1 && y >= inst.y0 && y <= inst.y1);
+    const hit = instances.find(inst => x >= inst.x0 && x <= inst.x1 && y >= inst.y0 && y <= inst.y1);
     if (!hit) return;
     if (hit.index === activeIndex && Math.abs(goal - pos) < 2) {
       options.onSelect?.(hit.index, items[hit.index]);
@@ -1175,15 +1211,9 @@ export function initFlexCarousel(container, options = {}) {
     }
   };
 
-  const onFocus = () => {
-    hasFocus = true;
-  };
-  const onBlur = () => {
-    hasFocus = false;
-  };
-  const onVisibility = () => {
-    if (!document.hidden) start();
-  };
+  const onFocus = () => { hasFocus = true; };
+  const onBlur = () => { hasFocus = false; };
+  const onVisibility = () => { if (!document.hidden) start(); };
 
   container.addEventListener('pointerdown', onPointerDown);
   container.addEventListener('pointermove', onPointerMove);
@@ -1224,7 +1254,7 @@ export function initFlexCarousel(container, options = {}) {
       container.removeEventListener('focus', onFocus);
       container.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVisibility);
-      slots.forEach((slot) => slot.dispose());
+      slots.forEach(slot => slot.dispose());
       slots = [];
       gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
@@ -1233,6 +1263,6 @@ export function initFlexCarousel(container, options = {}) {
     wake: () => {
       dirty = true;
       start();
-    },
+    }
   };
 }

@@ -5,7 +5,7 @@
 
 const CARD_H = 0.38; // front card height, of the stage
 const CARD_MAX_W = 0.34; // ... but never wider than this much of the stage
-const CARD_RATIO = 1.78; // card width / height
+const CARD_RATIO = 1.45; // card width / height
 const STEP = 40; // degrees between cards on the drum
 const DRUM = 2.22; // drum radius, in card heights - and everything below likewise
 const LENS = 2.7; // perspective distance
@@ -33,11 +33,102 @@ function place(ringDeg, drumDeg, ringR, drumR, bow, m) {
   );
 }
 
+export const DEFAULT_WORKS = [
+  {
+    title: "Live + CGI + VFX",
+    subtitle: "Short Film Trailer",
+    description: "Live-action plate extended with a full CGI jet, volumetric storm atmosphere, clean comp and a sound-designed trailer cut.",
+    image: "media/live-cgi-vfx-trailer.jpg",
+    src: "media/live-cgi-vfx-trailer.jpg",
+    drive: "1mLj9lv5Tg-EdS6gk3_uCh0SEYhluVt6G",
+    stats: "CGI jet pass - Volumetric clouds - Trailer grade",
+    tools: ["Maya", "After Effects", "Photoshop"],
+    deliverables: ["Live + CGI comp", "Atmosphere build", "Trailer edit"]
+  },
+  {
+    title: "VFX Jett",
+    subtitle: "Character VFX Shot",
+    description: "Character shot built from a live plate with a CG jet, smoke sim and a cool cinematic grade.",
+    image: "media/vfx-jett.jpg",
+    src: "media/vfx-jett.jpg",
+    drive: "1tPMZ5bFa78kOPgLIzn-8faUdrE10CbkM",
+    stats: "CG element comp - Smoke sim - Cinematic grade",
+    tools: ["Maya", "After Effects"],
+    deliverables: ["Plate cleanup", "CG integration", "Grade"]
+  },
+  {
+    title: "Fighter Jett",
+    subtitle: "Aerial VFX Shot",
+    description: "Fighter jet aerial sequence - full CGI aircraft, cloud layers and camera shake matched to the edit.",
+    image: "media/fighter-jett.jpg",
+    src: "media/fighter-jett.jpg",
+    drive: "1HCVFEWZ8Ku8PpEm4ELRE-pFaqwG_ur0P",
+    stats: "Full CGI aerial - Cloud layers - Camera match",
+    tools: ["Maya", "After Effects"],
+    deliverables: ["CG aircraft", "Cloud plate", "Comp"]
+  },
+  {
+    title: "Green Screen VFX",
+    subtitle: "Key & Composite",
+    description: "Green-screen key, edge cleanup and background replacement with matched light wrap and grain.",
+    image: "media/green-screen-vfx.jpg",
+    src: "media/green-screen-vfx.jpg",
+    drive: "1AKBvEWZxjPk6DOA2f1u28IAwn3wv9tPu",
+    stats: "Clean key - Light wrap - Grain match",
+    tools: ["After Effects", "Photoshop"],
+    deliverables: ["Keying", "BG integration", "Comp"]
+  },
+  {
+    title: "Arcade: Night to Day",
+    subtitle: "Time-of-Day Conversion",
+    description: "Night plate relit into full daylight - sky replacement, shadow logic and a colour rebuild across the frame.",
+    image: "media/arcade-night-day.jpg",
+    src: "media/arcade-night-day.jpg",
+    drive: "1nXDyw0GGjx1R-aEl_pW532EJfZw_isD7",
+    stats: "Sky replacement - Relight - Grade",
+    tools: ["After Effects", "Photoshop"],
+    deliverables: ["Sky matte", "Relight pass", "Final grade"]
+  },
+  {
+    title: "Day to Night",
+    subtitle: "Time-of-Day Conversion",
+    description: "Daylight plate pushed into night - practical lights added, windows relit and atmosphere layered in.",
+    image: "media/day-to-night.jpg",
+    src: "media/day-to-night.jpg",
+    drive: "1aaxo8LlmIGo9kMlPJLCmLo_hfm87XZ1O",
+    stats: "Practical lights - Atmosphere - Grade",
+    tools: ["After Effects", "Photoshop"],
+    deliverables: ["Night grade", "Light passes", "Comp"]
+  },
+  {
+    title: "Atmosphere",
+    subtitle: "VFX Atmosphere Pass",
+    description: "Atmospheric VFX pass - haze, dust and light shafts built to sit inside an existing plate.",
+    image: "media/atmosphere.jpg",
+    src: "media/atmosphere.jpg",
+    drive: "1AnUHxuypAeH1_qudp_QLmWGHtsqRH3oU",
+    stats: "Volumetrics - Light shafts - Comp",
+    tools: ["After Effects", "Maya"],
+    deliverables: ["Atmosphere layers", "Comp", "Grade"]
+  },
+  {
+    title: "Waiting for a Boat",
+    subtitle: "Short Film - credit.mp4",
+    description: "Short film sequence with comp work, set extension and a graded finish for the credit roll.",
+    image: "media/credit.jpg",
+    src: "media/credit.jpg",
+    drive: "17VA2lj5CK3te2j7ChHi0sYeqMKr8zV4z",
+    stats: "Comp - Set extension - Grade",
+    tools: ["After Effects", "Photoshop"],
+    deliverables: ["Comp", "Extension", "Finish"]
+  }
+];
+
 export function initWorksWheel(container, options = {}) {
   if (!container) return null;
 
-  const items = options.items;
-  const label = options.label || "Works '26";
+  const items = options.items || DEFAULT_WORKS;
+  const label = options.label || "Motion '26";
   const action = options.action || null;
   const onSelect = options.onSelect || null;
 
@@ -48,65 +139,61 @@ export function initWorksWheel(container, options = {}) {
   let target = 0;
   let active = 0;
   let stage = { w: container.clientWidth || 800, h: container.clientHeight || 600 };
-  let reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Build DOM Structure
-  container.innerHTML = '';
-  container.classList.add('relative', 'w-full', 'h-full', 'overflow-hidden', 'select-none');
+  container.innerHTML = "";
+  container.classList.add("relative", "w-full", "h-full", "overflow-hidden", "select-none");
 
-  const section = document.createElement('section');
-  section.setAttribute('aria-label', label);
-  section.className =
-    'relative w-full h-full min-h-[24rem] overflow-hidden select-none bg-transparent text-neutral-900';
+  const section = document.createElement("section");
+  section.setAttribute("aria-label", label);
+  section.className = "relative w-full h-full min-h-[24rem] overflow-hidden select-none bg-transparent text-neutral-900";
 
   // Stage (perspective container)
-  const stageEl = document.createElement('div');
+  const stageEl = document.createElement("div");
   stageEl.tabIndex = 0;
-  stageEl.role = 'listbox';
-  stageEl.setAttribute('aria-label', label);
-  stageEl.className =
-    'absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:outline-neutral-900 focus-visible:-outline-offset-4 active:cursor-grabbing';
+  stageEl.role = "listbox";
+  stageEl.setAttribute("aria-label", label);
+  stageEl.className = "absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:outline-neutral-900 focus-visible:-outline-offset-4 active:cursor-grabbing";
 
   // Wheel (preserve-3d anchor)
-  const wheelEl = document.createElement('div');
-  wheelEl.className = 'absolute top-1/2 left-1/2 pointer-events-none';
-  wheelEl.style.transformStyle = 'preserve-3d';
+  const wheelEl = document.createElement("div");
+  wheelEl.className = "absolute top-1/2 left-1/2 pointer-events-none";
+  wheelEl.style.transformStyle = "preserve-3d";
 
   // Cards
   const cardRefs = [];
   items.forEach((item, i) => {
-    const card = document.createElement('div');
+    const card = document.createElement("div");
     card.id = `works-wheel-${i}`;
-    card.role = 'option';
-    card.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-    card.className = 'group absolute cursor-pointer pointer-events-auto [backface-visibility:hidden]';
-    card.style.transformStyle = 'preserve-3d';
-    card.style.willChange = 'transform, opacity';
+    card.role = "option";
+    card.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    card.className = "group absolute cursor-pointer pointer-events-auto [backface-visibility:hidden]";
+    card.style.transformStyle = "preserve-3d";
+    card.style.willChange = "transform, opacity";
 
-    const face = document.createElement('div');
-    face.className =
-      'relative block w-full h-full overflow-hidden rounded-2xl bg-white border border-neutral-300/80 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:shadow-[0_28px_50px_-10px_rgba(0,0,0,0.22)] hover:border-neutral-500';
-    face.style.willChange = 'transform';
-    face.style.transformOrigin = 'center center';
+    const face = document.createElement("div");
+    face.className = "relative block w-full h-full overflow-hidden rounded-2xl bg-white border border-neutral-300/80 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:shadow-[0_28px_50px_-10px_rgba(0,0,0,0.22)] hover:border-neutral-500";
+    face.style.willChange = "transform";
+    face.style.transformOrigin = "center center";
 
-    const img = document.createElement('img');
+    const img = document.createElement("img");
     img.src = item.image;
     img.alt = item.title;
     img.draggable = false;
-    img.className = 'w-full h-full object-cover select-none pointer-events-none';
-    img.loading = 'eager';
+    img.className = "w-full h-full object-cover select-none pointer-events-none";
+    img.loading = "eager";
 
     face.appendChild(img);
 
     // Subtle gradient overlay for card readability
-    const gradientOverlay = document.createElement('div');
-    gradientOverlay.className =
-      'pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent';
+    const gradientOverlay = document.createElement("div");
+    gradientOverlay.className = "pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent";
     face.appendChild(gradientOverlay);
 
     // Bottom subtle info badge on card (title only, no view button)
-    const cardInfo = document.createElement('div');
-    cardInfo.className = 'pointer-events-none absolute left-3.5 bottom-3.5 right-3.5 flex items-center';
+    const cardInfo = document.createElement("div");
+    cardInfo.className = "pointer-events-none absolute left-3.5 bottom-3.5 right-3.5 flex items-center";
     cardInfo.innerHTML = `
       <span class="text-[11px] font-mono tracking-wider text-white drop-shadow-sm font-semibold truncate max-w-full">
         ${item.title}
@@ -117,15 +204,15 @@ export function initWorksWheel(container, options = {}) {
     card.appendChild(face);
 
     // Click on card
-    card.addEventListener('click', (e) => {
+    card.addEventListener("click", (e) => {
       if (dragDelta > 6) return; // Ignore drag clicks
-      if (active === i || target === 0) {
+      if (active === i) {
         if (onSelect) {
           onSelect(i, item);
         } else if (window.openProjectModal) {
           window.openProjectModal(item);
-        } else if (item.href && item.href.startsWith('http')) {
-          window.open(item.href, '_blank');
+        } else if (item.href && item.href.startsWith("http")) {
+          window.open(item.href, "_blank");
         }
       } else {
         to(i + 1);
@@ -139,42 +226,42 @@ export function initWorksWheel(container, options = {}) {
   stageEl.appendChild(wheelEl);
   section.appendChild(stageEl);
 
-  // Center ring label
-  const labelEl = document.createElement('div');
-  labelEl.className =
-    'pointer-events-none absolute inset-0 grid place-items-center tracking-tight font-black uppercase text-center text-neutral-900 select-none z-10 transition-opacity duration-300';
+  // Center ring label ("Works '26" or "Landing Pages")
+  const labelEl = document.createElement("div");
+  labelEl.className = "pointer-events-none absolute inset-0 grid place-items-center tracking-tight font-black uppercase text-center text-neutral-900 select-none z-10 transition-opacity duration-300";
   labelEl.textContent = label;
-  labelEl.style.pointerEvents = 'auto';
-  labelEl.style.cursor = 'pointer';
-  labelEl.onclick = () => onSelect(0, items[0]);
   section.appendChild(labelEl);
 
   // Front-card title
-  const titleEl = document.createElement('div');
-  titleEl.className =
-    'pointer-events-none absolute top-1/2 left-[5%] md:left-[7%] -translate-y-1/2 tracking-tight font-black uppercase text-neutral-900 opacity-0 select-none z-10 max-w-[42%] leading-[1.05]';
-  titleEl.textContent = items[0] ? items[0].title : '';
+  const titleEl = document.createElement("div");
+  titleEl.className = "pointer-events-none absolute top-1/2 left-[5%] md:left-[7%] -translate-y-1/2 tracking-tight font-black uppercase text-neutral-900 opacity-0 select-none z-10 max-w-[42%] leading-[1.05]";
+  titleEl.textContent = items[0] ? items[0].title : "";
   section.appendChild(titleEl);
 
   // Side Index List
-  const indexList = document.createElement('ol');
-  indexList.className =
-    'hidden md:block text-neutral-500 absolute top-[7%] right-[3%] text-right leading-[1.75] z-20 space-y-0.5 select-none font-mono';
+  const indexList = document.createElement("ol");
+  indexList.className = "text-neutral-500 absolute top-[7%] right-[3%] text-right leading-[1.75] z-20 space-y-0.5 select-none font-mono";
   const indexButtons = [];
 
   items.forEach((item, i) => {
-    const li = document.createElement('li');
-    const btn = document.createElement('button');
-    btn.type = 'button';
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
     btn.textContent = item.title;
-    btn.className =
-      'cursor-pointer transition-all duration-200 text-[11px] md:text-xs tracking-wider outline-none text-neutral-400 hover:text-neutral-900 block ml-auto';
+    btn.className = "cursor-pointer transition-all duration-200 text-[11px] md:text-xs tracking-wider outline-none text-neutral-400 hover:text-neutral-900 block ml-auto";
     if (i === 0) {
-      btn.className =
-        'cursor-pointer transition-all duration-200 text-[11px] md:text-xs tracking-wider outline-none text-neutral-900 font-bold block ml-auto underline decoration-2 underline-offset-4';
+      btn.className = "cursor-pointer transition-all duration-200 text-[11px] md:text-xs tracking-wider outline-none text-neutral-900 font-bold block ml-auto underline decoration-2 underline-offset-4";
     }
-    btn.addEventListener('click', () => {
-      to(i + 1);
+    btn.addEventListener("click", () => {
+      if (active === i) {
+        if (onSelect) {
+          onSelect(i, item);
+        } else if (window.openProjectModal) {
+          window.openProjectModal(item);
+        }
+      } else {
+        to(i + 1);
+      }
     });
     li.appendChild(btn);
     indexList.appendChild(li);
@@ -183,14 +270,13 @@ export function initWorksWheel(container, options = {}) {
   section.appendChild(indexList);
 
   // Bottom helper pill
-  const hintPill = document.createElement('div');
-  hintPill.className =
-    'pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-neutral-200 shadow-sm backdrop-blur-md text-[10px] md:text-[11px] font-mono text-neutral-600 uppercase tracking-wider';
+  const hintPill = document.createElement("div");
+  hintPill.className = "pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-neutral-200 shadow-sm backdrop-blur-md text-[10px] md:text-[11px] font-mono text-neutral-600 uppercase tracking-wider";
   hintPill.innerHTML = `
     <svg class="w-3 h-3 text-neutral-500 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <span>Drag to browse</span>
+    <span>SCROLL OR DRAG DRUM TO CYCLE</span>
   `;
   section.appendChild(hintPill);
 
@@ -202,10 +288,10 @@ export function initWorksWheel(container, options = {}) {
   function calculateMetrics() {
     const w = stage.w || 800;
     const h = stage.h || 600;
-    const cardW = Math.min(h * CARD_H * CARD_RATIO, w * (w < 720 ? 0.62 : CARD_MAX_W));
+    const cardW = Math.min(h * CARD_H * CARD_RATIO, w * CARD_MAX_W);
     const cardH = cardW / CARD_RATIO;
     const drumR = cardH * DRUM;
-    const ringR = Math.min(cardH * RING_R, w * 0.29, h * 0.29);
+    const ringR = cardH * RING_R;
     const ringScale = count
       ? clamp((((2 * Math.PI * ringR) / count) * 0.82) / (cardW || 1), 0.16, 1)
       : 1;
@@ -267,23 +353,23 @@ export function initWorksWheel(container, options = {}) {
       to(Math.round(target));
     }, SETTLE);
   };
-  stageEl.addEventListener('wheel', onWheel, { passive: false });
+  stageEl.addEventListener("wheel", onWheel, { passive: false });
 
   // Pointer drag interaction
   let isPointerDown = false;
   let dragStartY = 0;
   let dragDelta = 0;
 
-  stageEl.addEventListener('pointerdown', (event) => {
+  stageEl.addEventListener("pointerdown", (event) => {
     isPointerDown = true;
     dragStartY = event.clientY;
     dragDelta = 0;
     try {
-      event.target.setPointerCapture(event.pointerId);
+      stageEl.setPointerCapture(event.pointerId);
     } catch (_) {}
   });
 
-  stageEl.addEventListener('pointermove', (event) => {
+  stageEl.addEventListener("pointermove", (event) => {
     if (!isPointerDown) return;
     const diff = dragStartY - event.clientY;
     dragDelta += Math.abs(diff);
@@ -302,15 +388,15 @@ export function initWorksWheel(container, options = {}) {
     }
   };
 
-  stageEl.addEventListener('pointerup', endDrag);
-  stageEl.addEventListener('pointercancel', endDrag);
+  stageEl.addEventListener("pointerup", endDrag);
+  stageEl.addEventListener("pointercancel", endDrag);
 
   // Keyboard navigation
-  stageEl.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+  stageEl.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
       event.preventDefault();
       to(Math.round(target) + 1);
-    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
       event.preventDefault();
       to(Math.round(target) - 1);
     }
@@ -318,24 +404,22 @@ export function initWorksWheel(container, options = {}) {
 
   // UI Active State Update
   function updateActiveUI(near) {
-    stageEl.setAttribute('aria-activedescendant', `works-wheel-${near}`);
+    stageEl.setAttribute("aria-activedescendant", `works-wheel-${near}`);
     cardRefs.forEach((card, idx) => {
-      card.setAttribute('aria-selected', idx === near ? 'true' : 'false');
+      card.setAttribute("aria-selected", idx === near ? "true" : "false");
     });
 
     indexButtons.forEach((btn, idx) => {
       if (idx === near) {
-        btn.className =
-          'cursor-pointer transition-all duration-200 text-[11px] md:text-xs tracking-wider outline-none text-neutral-900 font-bold block ml-auto scale-105 underline decoration-2 underline-offset-4';
+        btn.className = "cursor-pointer transition-all duration-200 text-[11px] md:text-xs tracking-wider outline-none text-neutral-900 font-bold block ml-auto scale-105 underline decoration-2 underline-offset-4";
       } else {
-        btn.className =
-          'cursor-pointer transition-all duration-200 text-[11px] md:text-xs tracking-wider outline-none text-neutral-400 hover:text-neutral-900 block ml-auto';
+        btn.className = "cursor-pointer transition-all duration-200 text-[11px] md:text-xs tracking-wider outline-none text-neutral-400 hover:text-neutral-900 block ml-auto";
       }
     });
 
-    const counter = document.getElementById('works-wheel-counter');
+    const counter = document.getElementById("works-wheel-counter");
     if (counter) {
-      counter.textContent = `${String(near + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+      counter.textContent = `${String(near + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
     }
 
     if (items[near]) {
@@ -373,8 +457,15 @@ export function initWorksWheel(container, options = {}) {
       const drumDeg = d * STEP;
       const card = cardRefs[i];
       if (card) {
-        card.style.transform = place(d * (360 / count), drumDeg, ringR, drumR, bow, m);
-        card.style.opacity = m > 0.5 && Math.abs(d) > CULL ? '0' : '1';
+        card.style.transform = place(
+          d * (360 / count),
+          drumDeg,
+          ringR,
+          drumR,
+          bow,
+          m
+        );
+        card.style.opacity = m > 0.5 && Math.abs(d) > CULL ? "0" : "1";
         card.style.zIndex = String(Math.round(100 - Math.abs(d) * 2));
       }
       const face = card ? card.firstElementChild : null;
@@ -383,8 +474,7 @@ export function initWorksWheel(container, options = {}) {
       }
     }
 
-    labelEl.style.opacity = String(1 - m);
-    labelEl.style.pointerEvents = m < 0.1 ? 'auto' : 'none';
+    if (labelEl) labelEl.style.opacity = String(1 - m);
     if (titleEl) titleEl.style.opacity = String(m);
 
     const near = clamp(Math.round(pos), 0, last);
@@ -405,8 +495,8 @@ export function initWorksWheel(container, options = {}) {
       isRunning = false;
       cancelAnimationFrame(frameId);
       ro.disconnect();
-      stageEl.removeEventListener('wheel', onWheel);
+      stageEl.removeEventListener("wheel", onWheel);
       clearTimeout(settlingTimer);
-    },
+    }
   };
 }
