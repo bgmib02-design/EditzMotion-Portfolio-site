@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Tanmay Deolapure — EditzMotion</title>
-  <meta name="description" content="Portfolio of Tanmay Deolapure (EditzMotion) - graphic designer, video editor and 3D artist based in Navi Mumbai. Posters, VFX films and 3D product animation.">
+  <meta name="description" content="Portfolio of Tanmay Deolapure (EditzMotion) - graphic designer, video editor and VFX artist based in Navi Mumbai. Posters, cinematic edits and VFX films.">
   
   <!-- Tailwind CSS v3 with Plugins -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="FlexCarousel.css">
+  <link rel="stylesheet" href="site.css">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -519,32 +519,40 @@
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- BEGIN: Navigation Header -->
-  <header class="relative z-40 bg-[#FAFAFA] transition-all duration-300 w-full pt-6 pb-4 px-6 md:px-14 max-w-[1400px] mx-auto flex items-center justify-between" data-purpose="site-navigation">
+  <header class="sticky top-0 z-40 bg-[#FAFAFA]/90 backdrop-blur-md transition-all duration-300 w-full pt-5 pb-4 px-6 md:px-14 max-w-[1440px] mx-auto flex items-center justify-between border-b border-neutral-200/60" data-purpose="site-navigation" id="site-header">
+    <div class="glow-track" aria-hidden="true"></div>
+
     <!-- Brand Wordmark -->
     <a class="group font-extrabold text-xl tracking-tight text-black flex items-center" href="#home">
       <span>EDITZMOTION</span>
       <span class="inline-block w-2 h-2 bg-black rounded-full ml-1 transition-transform group-hover:scale-150 duration-200"></span>
     </a>
 
-    <!-- Center Navigation Links (Pill with no unwanted wrapping) -->
-    <nav class="hidden md:flex items-center gap-1 p-1 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm text-xs font-semibold tracking-wider text-neutral-600">
-      <a id="nav-home" class="nav-link px-4 py-2 rounded-full border border-neutral-300 text-black hover:border-black transition whitespace-nowrap" href="#home">HOME</a>
-      <a id="nav-about" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#about">ABOUT ME</a>
-      <a id="nav-experience" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#experience">3D &amp; COVERS</a>
-      <a id="nav-projects" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">DESIGN</a>
-      <a id="nav-landing-pages" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#landing-pages">MOTION</a>
-      <a id="nav-services" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">SERVICES</a>
+    <!-- Center Navigation Links -->
+    <nav id="site-nav" class="hidden md:flex items-center gap-1 p-1 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm text-[11px] font-bold tracking-wider text-neutral-600">
+      <a id="nav-home" class="nav-link px-3.5 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#home">HOME</a>
+      <a id="nav-about" class="nav-link px-3.5 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#about">ABOUT ME</a>
+      <a id="nav-projects" class="nav-link px-3.5 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">DESIGN</a>
+      <a id="nav-motion" class="nav-link px-3.5 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#landing-pages">MOTION</a>
+      <a id="nav-services" class="nav-link px-3.5 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">SERVICES</a>
+      <a id="nav-contact" class="nav-link px-3.5 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#contact">CONTACT</a>
     </nav>
 
-    <!-- Right Social & Menu Links -->
+    <!-- Right Social & Action Pill -->
     <div class="flex items-center gap-1.5 md:gap-2 p-1.5 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm">
+      <!-- Portfolio Quick Button -->
+      <a class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black text-white text-[10px] font-bold tracking-widest uppercase hover:bg-neutral-800 transition" href="https://drive.google.com/drive/u/2/folders/1zH74sneVyAQt5M9xo2wTEBp2y6HE7lhr" target="_blank" rel="noopener" title="Full portfolio">
+        <span>&#9679;</span>
+        <span>PORTFOLIO</span>
+      </a>
+
       <!-- Email -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="mailto:tanmayd0955@gmail.com" title="Email">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="mailto:tanmayd0955@gmail.com" title="Email" aria-label="Email Tanmay">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
       </a>
 
       <!-- Full Drive -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://drive.google.com/drive/u/2/folders/1zH74sneVyAQt5M9xo2wTEBp2y6HE7lhr" target="_blank" rel="noopener" title="Full showreel drive">
+      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://drive.google.com/drive/u/2/folders/1zH74sneVyAQt5M9xo2wTEBp2y6HE7lhr" target="_blank" rel="noopener" title="Full showreel drive" aria-label="Full showreel drive">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
       </a>
 
@@ -568,7 +576,6 @@
         <nav class="flex flex-col gap-4 mt-8 text-base font-bold tracking-wider">
           <a onclick="toggleMobileMenu()" href="#home" class="py-2 border-b border-neutral-100 hover:text-neutral-500">HOME</a>
           <a onclick="toggleMobileMenu()" href="#about" class="py-2 border-b border-neutral-100 hover:text-neutral-500">ABOUT ME</a>
-          <a onclick="toggleMobileMenu()" href="#experience" class="py-2 border-b border-neutral-100 hover:text-neutral-500">3D &amp; COVERS</a>
           <a onclick="toggleMobileMenu()" href="#projects" class="py-2 border-b border-neutral-100 hover:text-neutral-500">DESIGN</a>
           <a onclick="toggleMobileMenu()" href="#landing-pages" class="py-2 border-b border-neutral-100 hover:text-neutral-500">MOTION</a>
           <a onclick="toggleMobileMenu()" href="#services" class="py-2 border-b border-neutral-100 hover:text-neutral-500">SERVICES</a>
@@ -577,7 +584,7 @@
       </div>
       <div class="pt-6 border-t border-neutral-200">
         <p class="text-xs uppercase tracking-widest text-neutral-400 mb-3">TANMAY DEOLAPURE</p>
-        <p class="text-xs text-neutral-600">Graphic Designer, Video Editor &amp; 3D Artist</p>
+        <p class="text-xs text-neutral-600">Graphic Designer, Video Editor &amp; VFX Artist</p>
       </div>
     </div>
   </div>
@@ -624,7 +631,7 @@
       <div class="md:col-span-3 flex flex-col items-start md:items-end text-left order-3 pt-6 md:pt-0 pr-2 md:pr-6 space-y-10">
         <!-- Pitch Quote -->
         <p class="text-[11px] md:text-xs uppercase font-medium leading-relaxed tracking-wider text-neutral-700 max-w-[220px] text-left">
-          I DESIGN POSTERS, EDIT VIDEOS AND BRING PRODUCTS TO LIFE IN 3D.
+          I DESIGN POSTERS, CUT CINEMATIC EDITS AND FINISH VFX SHOTS THAT SELL.
         </p>
 
         <!-- Service List with hover interaction -->
@@ -636,7 +643,7 @@
             <span>VIDEO EDIT</span>
           </a>
           <a href="#services" onclick="selectService(2)" class="hover:text-black hover:translate-x-1 md:hover:-translate-x-1 transition-all inline-flex items-center gap-1.5 font-bold text-black">
-            <span>3D &amp; VFX</span>
+            <span>VFX &amp; COMPOSITING</span>
           </a>
         </div>
 
@@ -728,35 +735,38 @@
               <div
                 id="sem-media-content"
                 class="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-7 md:p-9 pointer-events-none opacity-0 transition-all duration-300 select-none"
-              >
-                <!-- Top Perimeter: Refined Monochrome Headline -->
+              ><!-- Top Perimeter: About Me -->
                 <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/10 pb-3">
-                  <h3 class="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-tight text-white max-w-xl">
-                    DESIGNING POSTERS, CUTTING FILMS AND BUILDING 3D WORLDS THAT SELL
-                  </h3>
+                  <h3 class="text-base sm:text-lg md:text-2xl font-black uppercase tracking-tight text-white max-w-xl">ABOUT ME</h3>
                   <span class="text-[10px] font-mono tracking-wider uppercase text-neutral-400 shrink-0">
                     NAVI MUMBAI, INDIA &bull; WORLDWIDE
                   </span>
                 </div>
 
-                <!-- Center Zone: COMPLETELY OPEN & EMPTY - 100% unobscured view of artwork -->
-                <div class="flex-1 pointer-events-none min-h-[140px] md:min-h-[200px]"></div>
+                <!-- Center Zone: open view of the artwork -->
+                <div class="flex-1 pointer-events-none min-h-[70px] md:min-h-[110px]"></div>
 
-                <!-- Bottom Perimeter: Disciplines, About Summary & Monochrome CTAs -->
+                <!-- Bottom Perimeter: availability, about copy & CTAs -->
                 <div class="pt-3 border-t border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                  <!-- About Me Summary & Disciplines -->
-                  <div class="max-w-xl space-y-2">
-                    <div class="flex items-center gap-2.5">
-                      <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-300">DISCIPLINE &amp; CRAFT</span>
-                      <div class="h-px bg-white/15 w-6"></div>
-                      <span class="text-[10px] font-mono tracking-widest uppercase text-neutral-400">POSTER DESIGN &bull; VIDEO EDITING &bull; VFX &bull; 3D</span>
+                  <div class="max-w-2xl space-y-2">
+                    <div class="flex items-center gap-2">
+                      <span class="status-dot"></span>
+                      <span class="text-[9px] font-bold tracking-[0.18em] uppercase text-neutral-300">OPEN TO FULL-TIME OPPORTUNITIES &amp; FREELANCE PROJECTS</span>
                     </div>
-                    <p class="text-xs sm:text-[12px] font-medium leading-relaxed tracking-wider uppercase text-neutral-300">
-                      I DESIGN KEY ART, CUT SHOWREELS AND LIGHT 3D SCENES FOR BRANDS, FILMS AND CREATORS — MERGING EDITORIAL LAYOUT, CINEMATIC GRADE AND HARD-SURFACE RENDERS INTO WORK THAT STOPS THE SCROLL.
+                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300">
+                      I'm Tanmay Deolapure &mdash; a passionate Visual Designer, Video Editor, and Motion Graphics Artist who believes every frame has a story and every design has a purpose.
+                    </p>
+                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300">
+                      I specialize in creating visually striking designs, engaging video content, cinematic edits, and motion graphics that bring ideas to life. With hands-on experience in Adobe Photoshop, Premiere Pro, and After Effects, I combine creativity with technical skills to craft visuals that stand out.
+                    </p>
+                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300">
+                      From impactful social media creatives and brand visuals to dynamic reels and cinematic video edits, my focus is always on quality, detail, and delivering work that makes an impression.
+                    </p>
+                    <p class="text-[9.5px] md:text-[10.5px] font-black uppercase tracking-[0.14em] text-white pt-0.5">
+                      I don't just create visuals. I create experiences that leave a lasting impression.
                     </p>
                   </div>
 
-                  <!-- Monochrome Action Buttons -->
                   <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0">
                     <a href="javascript:void(0)" onclick="openContactModal()" class="pointer-events-auto px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition-all duration-200 inline-flex items-center gap-2">
                       <span>GET IN TOUCH</span>
@@ -799,321 +809,85 @@
   </section>
   <!-- END: About Section (ScrollExpandMedia Component) -->
 
-  <!-- BEGIN: 3D & Covers Section ("Foundation & Journey" Horizontal Cinematic Installation) -->
-  <section
-    class="relative w-full bg-[#070709] text-white overflow-visible"
-    data-purpose="experience-section"
-    id="experience"
-    style="height: 300vh;"
-    string="progress"
-    string-id="experience-journey"
-  >
-    <!-- Sticky 100vh Theater / Viewport Window -->
-    <div
-      id="exp-sticky-viewport"
-      class="sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#070709] flex flex-col justify-between select-none"
-    >
-      <!-- Layer 0: Background Cinematic Ambience & Atmospheric Grid -->
-      <div class="absolute inset-0 pointer-events-none opacity-20">
-        <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px); background-size: 40px 40px;"></div>
-      </div>
-
-      <!-- Layer 0B: Massive Ambient Horizontal Running Tickers -->
-      <div class="absolute inset-0 flex flex-col justify-around pointer-events-none overflow-hidden opacity-[0.035]">
-        <div id="exp-ticker-top" class="whitespace-nowrap font-black uppercase text-[14vw] tracking-tighter will-change-transform leading-none">
-          MAYA &nbsp;&nbsp; BLENDER &nbsp;&nbsp; AFTER EFFECTS &nbsp;&nbsp; MAYA &nbsp;&nbsp; BLENDER &nbsp;&nbsp; AFTER EFFECTS &nbsp;&nbsp;
-        </div>
-        <div id="exp-ticker-bottom" class="whitespace-nowrap font-black uppercase text-[14vw] tracking-tighter will-change-transform leading-none">
-          PRODUCT FILMS &nbsp;&nbsp; ENVIRONMENTS &nbsp;&nbsp; KEY ART &nbsp;&nbsp; PRODUCT FILMS &nbsp;&nbsp; ENVIRONMENTS &nbsp;&nbsp;
-        </div>
-      </div>
-
-      <!-- Top Minimalist Editorial HUD Bar -->
-      <header class="relative z-30 w-full px-6 md:px-14 pt-6 pb-4 flex items-center justify-between border-b border-white/[0.08] backdrop-blur-md bg-[#070709]/80">
-        <div class="flex items-center gap-4">
-          <span id="exp-hud-phase" class="text-[11px] font-semibold tracking-widest uppercase text-neutral-400">
-            FOUNDATION &amp; JOURNEY
-          </span>
-        </div>
-
-        <!-- Progress Tracker Bar (Top Hairline) -->
-        <div class="flex items-center gap-3">
-          <div class="w-24 sm:w-36 h-[2px] bg-white/10 rounded-full overflow-hidden">
-            <div id="exp-hud-progress" class="h-full bg-white transition-all duration-75 w-0"></div>
-          </div>
-        </div>
-      </header>
-
-      <!-- Center: Massive Horizontal Spatial Canvas (Controlled by Vertical Scroll) -->
-      <div class="relative z-20 flex-1 w-full overflow-hidden flex items-center">
-        <div
-          id="exp-horizontal-stage"
-          class="flex items-center h-full will-change-transform transition-none"
-          style="width: max-content;"
-        >
-          <!-- ================= INTRO ENVIRONMENT ================= -->
-          <div class="exp-panel flex-shrink-0 w-[95vw] md:w-[85vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
-            <div class="max-w-3xl">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/15 bg-white/[0.04] text-[10px] font-semibold tracking-widest uppercase text-neutral-300 mb-6">
-                <span>FOUNDATION &amp; JOURNEY</span>
-              </div>
-              <h2 class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-[0.88] mb-8">
-                3D &amp;<br>COVERS
-              </h2>
-              <p class="text-base sm:text-lg md:text-xl text-neutral-300 leading-relaxed max-w-xl font-normal">
-                Product films, cinematic environments and key art — modelled, lit and animated in Maya, Blender and After Effects.
-              </p>
-            </div>
-          </div>
-
-          <!-- ================= CHAPTER 01: PRODUCT FILMS ================= -->
-          <div class="exp-panel relative flex-shrink-0 w-[115vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
-            <div
-              class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none will-change-transform"
-              data-parallax-factor="0.15"
-            >
-              3D ANIMATION
-            </div>
-
-            <div class="relative z-10 w-full max-w-[1200px] flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-14">
-              <div class="max-w-xl">
-                <div class="flex items-center gap-4 mb-4">
-                  <span class="text-xs font-semibold tracking-widest uppercase text-neutral-400">2024 — PRESENT</span>
-                  <span class="h-[1px] w-12 bg-white/20"></span>
-                  <span class="text-xs font-bold tracking-widest uppercase text-white">PRODUCT FILMS</span>
-                </div>
-
-                <h3 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">
-                  LAMBO CAR<br>EDIT
-                </h3>
-
-                <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">
-                  Full-CGI product films — hard-surface modelling, carbon and metal shaders, studio lighting and frame-accurate camera moves, finished with sound design and grade.
-                </p>
-
-                <div class="hidden sm:grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl">
-                  <div>
-                    <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">LAMBO CAR EDIT</div>
-                    <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Concept car reveal built and rendered in Maya</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">3D WATCH AD</div>
-                    <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Macro product film with metal &amp; glass shaders</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">HYPER REAL LIGHTING</div>
-                    <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Arnold &amp; HDRI studio setups for clean reflections</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-md shrink-0">
-                <button type="button" onclick="openProjectModal('lambo')" class="group relative col-span-2 aspect-video overflow-hidden rounded-2xl border border-white/15 bg-white/5 text-left">
-                  <img src="media/lambo-car-edit.jpg" alt="Lamborghini CGI render" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                  <span class="absolute left-3 bottom-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-white">Lambo Car Edit <span aria-hidden="true">↗</span></span>
-                </button>
-                <button type="button" onclick="openProjectModal('watch')" class="group relative aspect-square overflow-hidden rounded-2xl border border-white/15 bg-white/5 text-left">
-                  <img src="media/3d-watch-ad.jpg" alt="3D watch product film" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                  <span class="absolute left-2.5 bottom-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-white">Watch Ad ↗</span>
-                </button>
-                <button type="button" onclick="openProjectModal('interior')" class="group relative aspect-square overflow-hidden rounded-2xl border border-white/15 bg-white/5 text-left">
-                  <img src="media/interior.webp" alt="3D interior lighting render" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                  <span class="absolute left-2.5 bottom-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-white">Interior ↗</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- ================= CHAPTER 02: ENVIRONMENTS ================= -->
-          <div class="exp-panel relative flex-shrink-0 w-[115vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
-            <div
-              class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none will-change-transform"
-              data-parallax-factor="0.15"
-            >
-              MAYA
-            </div>
-
-            <div class="relative z-10 w-full max-w-[1200px] flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-14">
-              <div class="max-w-xl">
-                <div class="flex items-center gap-4 mb-4">
-                  <span class="text-xs font-semibold tracking-widest uppercase text-neutral-400">SETS &amp; LIGHTING</span>
-                  <span class="h-[1px] w-12 bg-white/20"></span>
-                  <span class="text-xs font-bold tracking-widest uppercase text-white">ENVIRONMENTS</span>
-                  <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/20 text-[10px] font-semibold uppercase text-neutral-300">MAYA</span>
-                </div>
-
-                <h3 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">
-                  BUILT<br>IN 3D
-                </h3>
-
-                <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">
-                  Interiors, castle sets and macro scenes modelled from scratch — blocked out, textured and lit to feel photographed rather than rendered.
-                </p>
-
-                <div class="hidden sm:grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl">
-                  <div>
-                    <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">MODELLING</div>
-                    <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Hard-surface sets, props and architectural blocks</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">LOOKDEV</div>
-                    <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">PBR textures, fabrics, glass and metal shading</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">LIGHTING</div>
-                    <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Practical lights, bounce and volumetrics for mood</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-md shrink-0">
-                <button type="button" onclick="openProjectModal('lounge')" class="group relative col-span-2 aspect-video overflow-hidden rounded-2xl border border-white/15 bg-white/5 text-left">
-                  <img src="media/maya-side.jpg" alt="3D interior render" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                  <span class="absolute left-3 bottom-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-white">Interior Render ↗</span>
-                </button>
-                <button type="button" onclick="openProjectModal('castle')" class="group relative aspect-square overflow-hidden rounded-2xl border border-white/15 bg-white/5 text-left">
-                  <img src="media/maya-castle.jpg" alt="3D castle set model" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                  <span class="absolute left-2.5 bottom-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-white">Castle Set ↗</span>
-                </button>
-                <button type="button" onclick="openProjectModal('lounge-detail')" class="group relative aspect-square overflow-hidden rounded-2xl border border-white/15 bg-white/5 text-left">
-                  <img src="media/lounge.webp" alt="3D lounge detail render" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                  <span class="absolute left-2.5 bottom-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-white">Lounge ↗</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- ================= CHAPTER 03: KEY ART & COVERS ================= -->
-          <div class="exp-panel relative flex-shrink-0 w-[115vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
-            <div
-              class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none will-change-transform"
-              data-parallax-factor="0.15"
-            >
-              KEY ART
-            </div>
-
-            <div class="relative z-10 w-full max-w-[1200px] flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-14">
-              <div class="max-w-xl">
-                <div class="flex items-center gap-4 mb-4">
-                  <span class="text-xs font-semibold tracking-widest uppercase text-neutral-400">POSTER &amp; COVER ART</span>
-                  <span class="h-[1px] w-12 bg-white/20"></span>
-                  <span class="text-xs font-bold tracking-widest uppercase text-white">KEY ART</span>
-                </div>
-
-                <h3 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">
-                  COVERS &amp;<br>KEY ART
-                </h3>
-
-                <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">
-                  Film posters, thumbnails and cover art — comped from 3D renders and live plates, graded and set with editorial typography.
-                </p>
-
-                <div class="hidden sm:grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl">
-                  <div>
-                    <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">FILM POSTERS</div>
-                    <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Key art for short films and trailers</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">THUMBNAILS</div>
-                    <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Click-tested covers for reels and YouTube</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">RETOUCH</div>
-                    <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Compositing, grade and typography in one pass</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-md shrink-0">
-                <button type="button" onclick="openProjectModal('jett')" class="group relative col-span-2 aspect-video overflow-hidden rounded-2xl border border-white/15 bg-white/5 text-left">
-                  <img src="media/jett.webp" alt="Key art cover with jet" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                  <span class="absolute left-3 bottom-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-white">Jett ↗</span>
-                </button>
-                <button type="button" onclick="openProjectModal('creator')" class="group relative aspect-square overflow-hidden rounded-2xl border border-white/15 bg-white/5 text-left">
-                  <img src="media/creator.webp" alt="Struggling creator cover art" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                  <span class="absolute left-2.5 bottom-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-white">Creator ↗</span>
-                </button>
-                <button type="button" onclick="openProjectModal('cinematic')" class="group relative aspect-square overflow-hidden rounded-2xl border border-white/15 bg-white/5 text-left">
-                  <img src="media/cinematic.webp" alt="Cinematic edit cover art" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                  <span class="absolute left-2.5 bottom-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-white">Cinematic ↗</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Bottom Minimalist Editorial Navigation & Spatial Status Bar -->
-      <footer class="relative z-30 w-full px-6 md:px-14 py-4 flex items-center justify-between border-t border-white/[0.08] backdrop-blur-md bg-[#070709]/80">
-        <div class="flex items-center gap-2 sm:gap-4">
-          <button
-            type="button"
-            class="exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/20 text-white bg-white/10 transition-all hover:bg-white/20"
-            data-target-progress="0.28"
-          >
-            PRODUCT FILMS
-          </button>
-          <button
-            type="button"
-            class="exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/5 text-neutral-500 hover:text-white transition-all hover:border-white/20"
-            data-target-progress="0.62"
-          >
-            ENVIRONMENTS
-          </button>
-          <button
-            type="button"
-            class="exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/5 text-neutral-500 hover:text-white transition-all hover:border-white/20"
-            data-target-progress="0.92"
-          >
-            KEY ART
-          </button>
-        </div>
-      </footer>
-    </div>
-  </section>
-  <!-- END: 3D & Covers Section -->
-
 
   <!-- BEGIN: Featured Project Section -->
   <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="featured-projects" id="projects">
-    <!-- Header -->
-    <div class="mb-8">
-      <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
-        GRAPHIC DESIGN
-      </h2>
+    <div class="mb-7 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="block text-[11px] font-bold tracking-[0.28em] uppercase text-neutral-400 mb-2" data-reveal>03 / Poster Work</span>
+        <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900" data-reveal data-split>GRAPHIC DESIGN</h2>
+      </div>
+      <div class="flex items-center gap-2" data-reveal style="--d:120ms">
+        <span class="text-[11px] font-mono tracking-[0.18em] uppercase text-neutral-500 mr-2" data-gc-counter>01 / 07</span>
+        <button type="button" class="nav-pill" data-gallery-prev aria-label="Previous poster" data-magnetic>&#8592;</button>
+        <button type="button" class="nav-pill" data-gallery-play aria-label="Pause automatic advance" aria-pressed="false">&#10074;&#10074;</button>
+        <button type="button" class="nav-pill" data-gallery-next aria-label="Next poster" data-magnetic>&#8594;</button>
+      </div>
     </div>
 
-    <!-- Dynamic Projects Content Area with FlexCarousel -->
-    <div id="projects-content" class="w-full">
-      <div id="flex-carousel-container" class="rounded-3xl border border-neutral-200 bg-[#EFEFEF] overflow-hidden shadow-inner" style="width: 100%; height: 560px; position: relative;">
-        <!-- FlexCarousel mounts here -->
+    <div id="gallery-carousel" class="gc-stage" tabindex="0" role="group" aria-label="Poster gallery. Use arrow keys" data-reveal style="--d:80ms">
+      <div class="gc-track"></div>
+      <div class="gc-meta">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-neutral-500 mb-1" data-gc-sub>Short Film Key Art</p>
+          <p class="text-lg md:text-2xl font-black uppercase tracking-tight text-neutral-900" data-gc-title>Trust</p>
+        </div>
+        <p class="hidden sm:block text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400">Click the front poster to open</p>
       </div>
+      <div class="gc-progress"><i></i></div>
     </div>
   </section>
   <!-- END: Featured Project Section -->
 
   <!-- BEGIN: Landing Pages Featured Projects (WorksWheel) Section -->
-  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="landing-pages-featured-projects" id="landing-pages">
-    <!-- Header with Title -->
-    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-      <div>
-        <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
-          IN MOTION
-        </h2>
+  <section class="w-full bg-[#101011] text-white py-[68px] mt-6" data-purpose="landing-pages-featured-projects" id="landing-pages">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-14">
+      <div class="mb-7 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="block text-[11px] font-bold tracking-[0.28em] uppercase text-neutral-500 mb-2" data-reveal>05 / Motion Work</span>
+          <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-white" data-reveal data-split>IN MOTION</h2>
+        </div>
+        <div class="flex items-center gap-2" data-reveal style="--d:120ms">
+          <span class="text-[11px] font-mono tracking-[0.18em] uppercase text-neutral-500 mr-2" data-motion-counter>01 / 08</span>
+          <button type="button" class="nav-pill nav-pill-dark" data-motion-auto aria-label="Pause automatic slide" aria-pressed="false">&#10074;&#10074;</button>
+          <button type="button" class="nav-pill nav-pill-dark" data-motion-mute aria-label="Mute">&#128266;</button>
+          <button type="button" class="nav-pill nav-pill-dark" data-motion-prev aria-label="Previous film" data-magnetic>&#8592;</button>
+          <button type="button" class="nav-pill nav-pill-dark" data-motion-toggle aria-label="Play or pause">&#9654;</button>
+          <button type="button" class="nav-pill nav-pill-dark" data-motion-next aria-label="Next film" data-magnetic>&#8594;</button>
+        </div>
       </div>
-    </div>
 
-    <!-- WorksWheel 3D Container -->
-    <div class="w-full relative overflow-hidden" style="height: 640px; min-height: 520px;">
-      <div id="works-wheel-container" class="w-full h-full relative">
-        <!-- WorksWheel mounts here -->
+      <div id="motion-shell" class="motion-shell" tabindex="0" data-reveal style="--d:80ms">
+        <video class="motion-video" playsinline preload="metadata"></video>
+        <img class="motion-poster" alt="" style="display:none">
+        <div class="motion-overlay">
+          <button type="button" class="motion-bigplay" aria-label="Play film">&#9654;</button>
+        </div>
+        <div class="motion-caption">
+          <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-white/60 mb-1" data-motion-sub>Short Film Trailer</p>
+          <p class="text-base md:text-2xl font-black uppercase tracking-tight" data-motion-title>Live + CGI + VFX</p>
+        </div>
+        <div class="motion-bar"><i></i></div>
+      </div>
+
+      <div id="motion-wheel" class="motion-wheel" tabindex="0" role="group" aria-label="Video carousel. Use arrow keys"></div>
+
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-600">Click a frame &bull; arrow keys to slide</span>
+        <a data-motion-drive href="#" target="_blank" rel="noopener" class="inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500 hover:text-white transition">Full file &#8599;</a>
       </div>
     </div>
   </section>
   <!-- END: Landing Pages Featured Projects Section -->
 
   <!-- BEGIN: Services Section -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Motion Design</span><span>&bull;</span><span>VFX Compositing</span><span>&bull;</span><span>Cinematic Edits</span><span>&bull;</span><span>Poster &amp; Key Art</span><span>&bull;</span><span>Colour Grade</span><span>&bull;</span><span>Sound Design</span><span>&bull;</span>
+      <span>Motion Design</span><span>&bull;</span><span>VFX Compositing</span><span>&bull;</span><span>Cinematic Edits</span><span>&bull;</span><span>Poster &amp; Key Art</span><span>&bull;</span><span>Colour Grade</span><span>&bull;</span><span>Sound Design</span><span>&bull;</span>
+    </div>
+  </div>
+
   <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-20" data-purpose="services-section" id="services">
     <!-- Centered Header -->
     <div class="text-center max-w-2xl mx-auto mb-14">
@@ -1121,7 +895,7 @@
         THE SERVICES WE PROVIDE
       </h2>
       <p class="text-xs md:text-xs uppercase font-medium leading-relaxed tracking-wider text-neutral-500">
-        POSTERS, EDITS AND 3D — DESIGNED AS ONE SYSTEM SO EVERY FRAME OF YOUR BRAND LOOKS LIKE IT BELONGS TOGETHER.
+        POSTERS, EDITS AND VFX — DESIGNED AS ONE SYSTEM SO EVERY FRAME OF YOUR BRAND LOOKS LIKE IT BELONGS TOGETHER.
       </p>
     </div>
 
@@ -1168,26 +942,54 @@
         </div>
       </div>
 
-      <!-- Item 3: 3D & VFX (Active by default) -->
+      <!-- Item 3: VFX & COMPOSITING (Active by default) -->
       <div id="service-2" onclick="toggleService(2)" class="accordion-item active w-full flex flex-col px-6 py-4 rounded-3xl bg-black text-white shadow-xl cursor-pointer transition-all transform scale-[1.01]">
         <div class="flex items-center justify-between">
           <span class="item-badge w-8 h-8 rounded-full border border-neutral-700 flex items-center justify-center text-xs font-medium text-neutral-300">3</span>
-          <span class="item-title text-xs md:text-sm font-bold tracking-widest uppercase text-white">3D &amp; VFX</span>
+          <span class="item-title text-xs md:text-sm font-bold tracking-widest uppercase text-white">VFX &amp; COMPOSITING</span>
           <div class="item-icon w-8 h-8 rounded-full border border-neutral-700 flex items-center justify-center transition-transform rotate-90">
             <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </div>
         </div>
         <div class="accordion-content">
           <p class="text-xs text-neutral-300 leading-relaxed max-w-2xl mb-4">
-            Full-CGI product films, 3D environments, set extensions, green-screen cleanups and compositing - modelled in Maya, rendered in Arnold and finished in After Effects.
+            Green-screen keying, clean-ups, set extensions and full compositing - matchmoved, graded and finished in After Effects so the shot reads as one seamless take.
           </p>
           <div class="flex items-center justify-between border-t border-neutral-800 pt-3">
-            <span class="text-[11px] font-mono text-neutral-400">DELIVERABLES: 3D PRODUCT FILMS, ENVIRONMENTS, VFX SHOTS, COMP</span>
-            <button onclick="event.stopPropagation(); bookSpecificService('3D & VFX');" class="text-xs font-bold underline text-white hover:text-neutral-300">INQUIRE ↗</button>
+            <span class="text-[11px] font-mono text-neutral-400">DELIVERABLES: VFX SHOTS, KEYING, CLEANUP, COMP &amp; GRADE</span>
+            <button onclick="event.stopPropagation(); bookSpecificService('VFX & Compositing');" class="text-xs font-bold underline text-white hover:text-neutral-300">INQUIRE &#8599;</button>
           </div>
         </div>
       </div>
 
+    </div>
+
+    <!-- Tools & Software Compact Strip -->
+    <div class="max-w-4xl mx-auto mt-12 pt-8 border-t border-neutral-200">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="shrink-0">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-400 block">09 / SOFTWARE STACK</span>
+          <h3 class="text-sm font-black uppercase tracking-wider text-neutral-900">TOOLS OF MY CRAFT</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 flex-1">
+          <div class="px-4 py-3 rounded-2xl bg-white border border-neutral-200 flex flex-col justify-center">
+            <span class="text-xs font-extrabold text-black">Adobe Premiere Pro</span>
+            <span class="text-[11px] text-neutral-500">Video Editing</span>
+          </div>
+          <div class="px-4 py-3 rounded-2xl bg-white border border-neutral-200 flex flex-col justify-center">
+            <span class="text-xs font-extrabold text-black">Adobe After Effects</span>
+            <span class="text-[11px] text-neutral-500">Motion Graphics &amp; VFX</span>
+          </div>
+          <div class="px-4 py-3 rounded-2xl bg-white border border-neutral-200 flex flex-col justify-center">
+            <span class="text-xs font-extrabold text-black">Adobe Photoshop</span>
+            <span class="text-[11px] text-neutral-500">Creative Design</span>
+          </div>
+          <div class="px-4 py-3 rounded-2xl bg-white border border-neutral-200 flex flex-col justify-center">
+            <span class="text-xs font-extrabold text-black">Canva</span>
+            <span class="text-[11px] text-neutral-500">Creative Assets &amp; Content Design</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
   <!-- END: Services Section -->
@@ -1196,11 +998,35 @@
   <footer class="w-full bg-[#0D0D0D] text-white pt-20 pb-12 mt-12" data-purpose="footer-section" id="contact">
     <div class="max-w-[1400px] mx-auto px-6 md:px-14 flex flex-col items-center">
       
+      <!-- Availability label -->
+      <div class="footer-reveal-item footer-delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-[9px] font-bold tracking-[0.18em] uppercase text-neutral-300 mb-8">
+        <span class="status-dot"></span>
+        <span>OPEN TO FULL-TIME OPPORTUNITIES &amp; FREELANCE PROJECTS</span>
+      </div>
+
       <!-- Metallic Callout Headline -->
-      <div class="w-full text-center py-6 md:py-10 footer-reveal-item footer-delay-1">
-        <h2 class="text-[12vw] md:text-[8rem] lg:text-[10rem] font-black uppercase leading-none tracking-tight footer-metallic-title select-none cursor-pointer" onclick="openContactModal()">
-          LET'S TALK
+      <div class="w-full text-center py-4 md:py-6 footer-reveal-item footer-delay-1">
+        <h2 class="text-[9vw] md:text-[5.5rem] lg:text-[7rem] font-black uppercase leading-[0.92] tracking-tight footer-metallic-title select-none cursor-pointer" onclick="openContactModal()">
+          LET'S CREATE<br>SOMETHING UNFORGETTABLE.
         </h2>
+      </div>
+
+      <!-- Supporting Copy & CTA -->
+      <div class="text-center max-w-2xl mx-auto mt-6 mb-10 space-y-4 footer-reveal-item footer-delay-2">
+        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+          Have a vision, a creative idea, or a project waiting to come alive? I'm always excited to collaborate on something new.
+        </p>
+        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+          From eye-catching designs to cinematic video edits and motion graphics, let's turn your ideas into something extraordinary.
+        </p>
+        <p class="text-[13px] sm:text-base font-black uppercase tracking-[0.12em] text-white pt-2">
+          LET'S MAKE SOMETHING WORTH WATCHING.
+        </p>
+        <div>
+          <button onclick="openContactModal()" class="text-xs font-extrabold tracking-[0.2em] uppercase text-white underline underline-offset-4 hover:text-neutral-300 transition">
+            LET'S WORK TOGETHER.
+          </button>
+        </div>
       </div>
 
       <!-- Action Button Pills -->
@@ -1298,7 +1124,7 @@
           <select id="contact-service" name="service" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm bg-white">
             <option value="Poster Design">Poster Design</option>
             <option value="Video Editing">Video Editing</option>
-            <option value="3D & VFX">3D &amp; VFX</option>
+            <option value="VFX & Compositing">VFX &amp; COMPOSITING</option>
             <option value="Showreel / Reel Edit">Showreel / Reel Edit</option>
             <option value="Other">Other / Full Project</option>
           </select>
@@ -1522,6 +1348,7 @@
       if (!modal || !card) return;
 
       modal.classList.remove('pointer-events-none');
+      lockScroll();
       void modal.offsetWidth; // Force reflow so transition starts cleanly
       requestAnimationFrame(() => {
         modal.classList.remove('opacity-0');
@@ -1537,6 +1364,7 @@
       if (!modal || !card) return;
 
       modal.classList.add('opacity-0');
+      unlockScroll();
       card.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
       card.classList.add('opacity-0', 'scale-[0.94]', 'translate-y-4');
       setTimeout(() => {
@@ -1546,29 +1374,41 @@
       }, 400);
     }
 
+    let openModalCount = 0;
+    function lockScroll() {
+      openModalCount += 1;
+      document.body.style.overflow = 'hidden';
+    }
+    function unlockScroll() {
+      openModalCount = Math.max(0, openModalCount - 1);
+      if (openModalCount === 0) document.body.style.overflow = '';
+    }
+
     function openContactModal() {
       const modal = document.getElementById('contact-modal');
       const card = document.getElementById('contact-modal-card');
       modal.classList.remove('opacity-0', 'pointer-events-none');
       card.classList.remove('scale-95');
       card.classList.add('scale-100');
+      lockScroll();
     }
 
     function closeContactModal() {
       const modal = document.getElementById('contact-modal');
       const card = document.getElementById('contact-modal-card');
+      if (!modal || modal.classList.contains('pointer-events-none')) return;
       modal.classList.add('opacity-0', 'pointer-events-none');
       card.classList.remove('scale-100');
       card.classList.add('scale-95');
+      unlockScroll();
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        const modal = document.getElementById('project-modal');
-        if (modal && !modal.classList.contains('pointer-events-none')) {
-          closeProjectModal();
-        }
-      }
+      if (e.key !== 'Escape') return;
+      const projectModal = document.getElementById('project-modal');
+      const contactModal = document.getElementById('contact-modal');
+      if (projectModal && !projectModal.classList.contains('pointer-events-none')) closeProjectModal();
+      if (contactModal && !contactModal.classList.contains('pointer-events-none')) closeContactModal();
     });
 
     // Enquiry delivery. Fill in whichever channel you set up - they are tried in order,
@@ -1770,69 +1610,9 @@
     }
   </script>
 
-  <!-- FlexCarousel Initialization (React Bits Component Engine) -->
-  <script type="module">
-    import { initFlexCarousel, DEFAULT_ITEMS } from './flex-carousel.js';
-
-    function startCarousel() {
-      const container = document.getElementById('flex-carousel-container');
-      if (container) {
-        window.flexCarouselInstance = initFlexCarousel(container, {
-          items: DEFAULT_ITEMS,
-          preset: 'liquid',
-          intro: 'rise',
-          cardHeight: 0.5,
-          gap: 12,
-          squeeze: 0.2,
-          focusOnClick: true,
-          captions: true,
-          onSelect: (index, item) => {
-            if (window.openProjectModal) {
-              window.openProjectModal(item);
-            }
-          }
-        });
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startCarousel);
-    } else {
-      startCarousel();
-    }
-  </script>
-
-  <!-- WorksWheel 3D Drum Reel Initialization -->
-  <script type="module">
-    async function startWorksWheel() {
-      const container = document.getElementById('works-wheel-container');
-      if (container) {
-        const { initWorksWheel, DEFAULT_WORKS } = await import(`./works-wheel.js?v=${Date.now()}`);
-        const wheelInstance = initWorksWheel(container, {
-          items: DEFAULT_WORKS,
-          label: "Motion '26",
-          onSelect: (index, item) => {
-            if (window.openProjectModal) {
-              window.openProjectModal(item);
-            }
-          }
-        });
-        window.worksWheelInstance = wheelInstance;
-
-        const prevBtn = document.getElementById('works-wheel-prev-btn');
-        const nextBtn = document.getElementById('works-wheel-next-btn');
-        if (prevBtn) prevBtn.addEventListener('click', () => wheelInstance.prev());
-        if (nextBtn) nextBtn.addEventListener('click', () => wheelInstance.next());
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startWorksWheel);
-    } else {
-      startWorksWheel();
-    }
-  </script>
+  <script src="gallery-carousel.js" defer></script>
+  <script src="motion-player.js" defer></script>
+  <script src="animations.js" defer></script>
   <script type="module" src="./scroll-expand-media.js"></script>
-  <script type="module" src="./experience-section.js"></script>
 </body>
 </html>
