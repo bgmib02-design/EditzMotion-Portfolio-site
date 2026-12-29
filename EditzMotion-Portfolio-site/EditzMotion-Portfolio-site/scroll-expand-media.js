@@ -1,8 +1,10 @@
-// ScrollExpandMedia Vanilla JS Component - Zero Lag & High Performance 60/120 FPS
-export function initScrollExpandMedia() {
+// Scroll-driven About intro: title split, artwork expansion, blur release and staged bio reveal.
+// Keeps the original first screen intact while allowing the expanded card to fit mobile content.
+(function initScrollExpandMedia() {
   const section = document.getElementById('about');
   if (!section) return;
 
+  const stage = section.querySelector('.sticky');
   const bgImg = document.getElementById('sem-bg-img');
   const mediaContainer = document.getElementById('sem-media-container');
   const mediaImg = document.getElementById('sem-media-img');
@@ -14,129 +16,148 @@ export function initScrollExpandMedia() {
   const scrollPrompt = document.getElementById('sem-scroll-prompt');
   const mediaContent = document.getElementById('sem-media-content');
 
-  const ASPECT_RATIO = 1024 / 546; // ≈ 1.875457875
+  if (!stage || !mediaContainer || !mediaContent) return;
 
-  let isMobile = window.innerWidth < 768;
-  window.addEventListener('resize', () => {
-    isMobile = window.innerWidth < 768;
-    renderFrame();
-  }, { passive: true });
-
+  const ASPECT_RATIO = 1024 / 546;
+  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+  const isSmallScreen = () => window.innerWidth < 1240;
   let rafScheduled = false;
+  let lastWidth = window.innerWidth;
+  let lastHeight = window.innerHeight;
+
+  section.classList.add('sem-js-ready');
+
+  function getExpandedSize() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    if (isSmallScreen()) {
+      // A portrait card on phones: large enough for every paragraph and both CTAs.
+      const targetWidth = Math.max(260, width - Math.max(24, width * 0.06));
+      const maxAllowedHeight = Math.max(360, height - 96);
+      const targetHeight = Math.min(maxAllowedHeight, Math.max(430, height * 0.84));
+      return {
+        width: Math.min(targetWidth, width - 20),
+        height: targetHeight,
+      };
+    }
+
+    // Preserve the original wide cinematic frame on tablets/desktops.
+    const maxWidthByViewport = width * 0.94;
+    const maxWidthByHeight = (height * 0.86) * ASPECT_RATIO;
+    const endWidth = Math.min(maxWidthByViewport, maxWidthByHeight);
+    return { width: endWidth, height: endWidth / ASPECT_RATIO };
+  }
+
+  function revealChild(el, amount) {
+    const eased = amount <= 0 ? 0 : amount >= 1 ? 1 : 1 - Math.pow(1 - amount, 3);
+    el.style.opacity = eased.toFixed(3);
+    el.style.transform = `translate3d(0, ${(1 - eased) * 13}px, 0)`;
+  }
+
+  const revealItems = Array.from(mediaContent.querySelectorAll('[data-sem-reveal]'));
 
   function applyFrame(progress) {
-    // Initial closed shape: exact 300px x 400px as before
-    const startW = isMobile ? 280 : 300;
-    const startH = isMobile ? 360 : 400;
+    const mobile = isSmallScreen();
+    const startWidth = mobile ? Math.min(280, window.innerWidth - 32) : 300;
+    const startHeight = mobile ? 360 : 400;
+    const end = getExpandedSize();
 
-    // Fully expanded size matching the image aspect ratio (1024 / 546)
-    const maxWByViewport = window.innerWidth * 0.94;
-    const maxWByHeight = (window.innerHeight * 0.86) * ASPECT_RATIO;
-    const endW = Math.min(maxWByViewport, maxWByHeight);
-    const endH = endW / ASPECT_RATIO;
+    const currentWidth = startWidth + progress * (end.width - startWidth);
+    const currentHeight = startHeight + progress * (end.height - startHeight);
+    const outwardTravel = progress * (mobile ? 160 : 150);
 
-    const currentW = startW + progress * (endW - startW);
-    const currentH = startH + progress * (endH - startH);
-    const textTranslateX = (progress * (isMobile ? 180 : 150)).toFixed(1);
-
-    // Hardware accelerated unblur: smoothly fades out the pre-blurred layer
-    if (mediaBlur) {
-      if (progress < 0.45) {
-        mediaBlur.style.visibility = 'visible';
-        mediaBlur.style.opacity = Math.max(0, 1 - progress * 2.3).toFixed(3);
-      } else {
-        mediaBlur.style.opacity = '0';
-        mediaBlur.style.visibility = 'hidden';
-      }
-    }
-
-    // Media container sizing: direct 1:1 hardware composited size update
     if (mediaContainer) {
-      mediaContainer.style.width = `${currentW.toFixed(1)}px`;
-      mediaContainer.style.height = `${currentH.toFixed(1)}px`;
-      const borderOpacity = (0.1 + (1 - progress) * 0.25).toFixed(2);
-      mediaContainer.style.borderColor = `rgba(255, 255, 255, ${borderOpacity})`;
+      mediaContainer.style.width = `${currentWidth.toFixed(1)}px`;
+      mediaContainer.style.height = `${currentHeight.toFixed(1)}px`;
+      mediaContainer.style.borderColor = `rgba(255,255,255,${(0.12 + (1 - progress) * 0.28).toFixed(3)})`;
+      mediaContainer.style.boxShadow = `0 ${18 + progress * 12}px ${44 + progress * 24}px rgba(0,0,0,${0.55 + progress * 0.2})`;
     }
 
-    // Background ambient image fade
+    if (mediaImg) {
+      const imageScale = 1.08 - progress * 0.06;
+      mediaImg.style.transform = `scale(${imageScale.toFixed(3)}) translateZ(0)`;
+    }
+
+    if (mediaBlur) {
+      const blurOpacity = clamp(1 - progress * 2.35);
+      mediaBlur.style.opacity = blurOpacity.toFixed(3);
+      mediaBlur.style.visibility = blurOpacity > 0.015 ? 'visible' : 'hidden';
+    }
+
     if (bgImg) {
-      bgImg.style.opacity = Math.max(0, 1 - progress * 1.3).toFixed(3);
+      bgImg.style.opacity = clamp(1 - progress * 1.3).toFixed(3);
+      bgImg.style.transform = `scale(${(1 + progress * 0.055).toFixed(3)}) translateZ(0)`;
     }
 
-    // Media overlay contrast
     if (mediaOverlay) {
-      mediaOverlay.style.opacity = Math.max(0.3, 0.8 - progress * 0.4).toFixed(3);
+      mediaOverlay.style.opacity = (0.94 - progress * 0.06).toFixed(3);
     }
 
-    // Title words translate outward and fade
-    const titleOpacity = Math.max(0, 1 - progress * 1.6).toFixed(3);
+    const titleOpacity = clamp(1 - progress * 1.62);
     if (titleFirst) {
-      titleFirst.style.transform = `translateX(-${textTranslateX}vw) translateZ(0)`;
-      titleFirst.style.opacity = titleOpacity;
+      titleFirst.style.transform = `translate3d(-${outwardTravel.toFixed(1)}vw, 0, 0)`;
+      titleFirst.style.opacity = titleOpacity.toFixed(3);
+      titleFirst.style.filter = `blur(${(progress * 5).toFixed(2)}px)`;
     }
     if (titleRest) {
-      titleRest.style.transform = `translateX(${textTranslateX}vw) translateZ(0)`;
-      titleRest.style.opacity = titleOpacity;
+      titleRest.style.transform = `translate3d(${outwardTravel.toFixed(1)}vw, 0, 0)`;
+      titleRest.style.opacity = titleOpacity.toFixed(3);
+      titleRest.style.filter = `blur(${(progress * 5).toFixed(2)}px)`;
     }
 
-    // Subtitles translate outward and fade quickly
-    const subOpacity = Math.max(0, 1 - progress * 2.8).toFixed(3);
+    const subtitleOpacity = clamp(1 - progress * 2.8);
     if (dateTag) {
-      dateTag.style.transform = `translateX(-${textTranslateX}vw)`;
-      dateTag.style.opacity = subOpacity;
+      dateTag.style.setProperty('--sem-slide-x', `-${outwardTravel.toFixed(1)}vw`);
+      dateTag.style.opacity = subtitleOpacity.toFixed(3);
     }
     if (scrollPrompt) {
-      scrollPrompt.style.transform = `translateX(${textTranslateX}vw)`;
-      scrollPrompt.style.opacity = subOpacity;
+      scrollPrompt.style.setProperty('--sem-slide-x', `${outwardTravel.toFixed(1)}vw`);
+      scrollPrompt.style.opacity = subtitleOpacity.toFixed(3);
     }
 
-    // Content reveals smoothly as media finishes expanding
-    if (mediaContent) {
-      if (progress >= 0.85) {
-        const contentFade = Math.min(1, (progress - 0.85) / 0.15);
-        mediaContent.style.opacity = contentFade.toFixed(3);
-        mediaContent.style.pointerEvents = contentFade > 0.5 ? 'auto' : 'none';
-        mediaContent.style.transform = `translateY(${((1 - contentFade) * 12).toFixed(1)}px)`;
-      } else {
-        mediaContent.style.opacity = '0';
-        mediaContent.style.pointerEvents = 'none';
-        mediaContent.style.transform = 'translateY(15px)';
-      }
-    }
+    // Reveal the content late in the expansion, then stagger each line into view.
+    const contentProgress = clamp((progress - 0.73) / 0.25);
+    mediaContent.style.opacity = contentProgress.toFixed(3);
+    mediaContent.style.transform = `translate3d(0, ${((1 - contentProgress) * 16).toFixed(1)}px, 0)`;
+    mediaContent.style.pointerEvents = progress >= 0.985 ? 'auto' : 'none';
+
+    revealItems.forEach((item, index) => {
+      const stagger = index * 0.045;
+      revealChild(item, clamp((contentProgress - stagger) / 0.58));
+    });
   }
 
   function renderFrame() {
     rafScheduled = false;
-    const rect = section.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-    const totalDist = section.offsetHeight - windowHeight;
+    const sectionRect = section.getBoundingClientRect();
+    const stickyHeight = stage.getBoundingClientRect().height || window.innerHeight;
+    const totalDistance = Math.max(section.offsetHeight - stickyHeight, 1);
+    const scrolledInside = clamp(-sectionRect.top, 0, totalDistance);
+    const rawProgress = clamp((scrolledInside / totalDistance) / 0.9);
 
-    if (totalDist <= 0) return;
-
-    const scrolled = -rect.top;
-    let target = 0;
-    if (scrolled > 0) {
-      const rawRatio = scrolled / totalDist;
-      // Complete expansion smoothly near the end of track so next section transitions immediately
-      target = Math.min(Math.max(rawRatio / 0.90, 0), 1);
-    }
-
-    applyFrame(target);
+    applyFrame(rawProgress);
   }
 
-  function onScroll() {
-    if (!rafScheduled) {
-      rafScheduled = true;
-      requestAnimationFrame(renderFrame);
-    }
+  function scheduleFrame() {
+    if (rafScheduled) return;
+    rafScheduled = true;
+    requestAnimationFrame(renderFrame);
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', scheduleFrame, { passive: true });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth !== lastWidth || window.innerHeight !== lastHeight) {
+      lastWidth = window.innerWidth;
+      lastHeight = window.innerHeight;
+    }
+    scheduleFrame();
+  }, { passive: true });
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', scheduleFrame, { passive: true });
+  }
+
+  // Set the starting scene immediately; scroll then drives every animation frame.
   renderFrame();
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initScrollExpandMedia);
-} else {
-  initScrollExpandMedia();
-}
+})();

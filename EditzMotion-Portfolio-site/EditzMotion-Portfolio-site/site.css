@@ -578,3 +578,203 @@ body > header.sticky > div > button {
   body > header.sticky > a:first-child { font-size: 16px; }
   body > header.sticky > div { gap: 1px; }
 }
+
+
+/* ---------- About scroll-expansion: mobile content fit + cinematic reveal ---------- */
+#sem-bg-img {
+  transform-origin: center;
+  will-change: opacity, transform;
+}
+#sem-media-container {
+  transform-origin: center;
+  will-change: width, height, box-shadow, border-color;
+}
+#sem-media-img,
+#sem-media-blur {
+  will-change: transform, opacity;
+}
+#sem-title-first,
+#sem-title-rest,
+#sem-date,
+#sem-scroll-prompt {
+  will-change: transform, opacity, filter;
+}
+#sem-scroll-prompt::after {
+  content: "↓";
+  display: block;
+  margin-top: 7px;
+  font-size: 18px;
+  line-height: 1;
+  animation: semScrollNudge 1.25s ease-in-out infinite;
+}
+@keyframes semScrollNudge {
+  0%, 100% { transform: translateY(0); opacity: .45; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+#sem-media-content {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+#sem-media-content::-webkit-scrollbar { display: none; }
+#sem-media-content [data-sem-reveal] {
+  will-change: opacity, transform;
+}
+
+@media (max-width: 1239px) {
+  #sem-media-container {
+    max-width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 96px) !important;
+    border-radius: 18px !important;
+  }
+  #sem-media-content {
+    padding: 16px 15px !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #sem-media-content > div:first-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 5px !important;
+    padding-bottom: 9px !important;
+  }
+  #sem-media-content > div:first-child h3 {
+    font-size: 18px !important;
+    line-height: 1.1 !important;
+  }
+  #sem-media-content > div:first-child span {
+    font-size: 8px !important;
+    letter-spacing: .1em !important;
+  }
+  #sem-media-content > div:nth-child(2) {
+    min-height: 18px !important;
+    flex: 1 1 18px !important;
+  }
+  #sem-media-content > div:last-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  #sem-media-content > div:last-child > div:first-child {
+    width: 100%;
+    max-width: none !important;
+    gap: 7px !important;
+  }
+  #sem-media-content > div:last-child > div:first-child p {
+    font-size: 10px !important;
+    line-height: 1.42 !important;
+  }
+  #sem-media-content > div:last-child > div:first-child p:last-child {
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .09em !important;
+  }
+  #sem-media-content > div:last-child > div:first-child > div:first-child {
+    gap: 6px !important;
+  }
+  #sem-media-content > div:last-child > div:first-child > div:first-child span:last-child {
+    font-size: 8px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .1em !important;
+  }
+  #sem-media-content > div:last-child > div:last-child {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px !important;
+    width: 100%;
+    padding: 0 !important;
+  }
+  #sem-media-content > div:last-child > div:last-child a {
+    justify-content: center;
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 7px !important;
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+    letter-spacing: .04em !important;
+    text-align: center;
+    white-space: normal;
+  }
+  #sem-media-content > div:last-child > div:last-child a svg {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+  }
+  #sem-media-content .status-dot {
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  #sem-media-content {
+    padding: 13px 12px !important;
+  }
+  #sem-media-content > div:nth-child(2) {
+    min-height: 14px !important;
+    flex-basis: 14px !important;
+  }
+  #sem-media-content > div:last-child > div:first-child p {
+    font-size: 9.5px !important;
+    line-height: 1.36 !important;
+  }
+  #sem-media-content > div:last-child > div:first-child p:last-child {
+    font-size: 8.5px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sem-scroll-prompt::after { animation: none; }
+}
+
+/* The caption belongs outside the clipped artwork so the first-screen cue stays visible. */
+.sem-media-caption {
+  position: absolute;
+  z-index: 11;
+  top: calc(50% + 212px);
+  left: 50%;
+  width: max-content;
+  max-width: 90vw;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#sem-date,
+#sem-scroll-prompt {
+  transform: translate3d(var(--sem-slide-x, 0vw), 0, 0);
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .sem-media-caption { top: calc(50% + 190px); }
+  #sem-date { font-size: 15px !important; }
+  #sem-scroll-prompt { font-size: 9px !important; }
+}
+@media (max-width: 360px) {
+  .sem-media-caption { top: calc(50% + 188px); }
+  #sem-date { font-size: 13px !important; }
+  #sem-scroll-prompt { font-size: 8px !important; }
+}
+
+/* Keep the empty artwork window cinematic without wasting the space needed by the bio. */
+#sem-media-content > div:nth-child(2) { min-height: clamp(28px, 6vh, 58px) !important; }
+#sem-media-content .space-y-2 > * + * { margin-top: 5px !important; }
+@media (max-width: 1239px) {
+  #sem-media-content .space-y-2 > * + * { margin-top: 0 !important; }
+  #sem-media-content > div:last-child > div:first-child { gap: 5px !important; }
+}
+@media (max-width: 360px) {
+  #sem-media-content { padding: 11px 10px !important; }
+  #sem-media-content > div:nth-child(2) { min-height: 6px !important; flex-basis: 6px !important; }
+  #sem-media-content > div:last-child > div:first-child { gap: 4px !important; }
+  #sem-media-content > div:last-child > div:last-child a { min-height: 35px; padding: 6px 5px !important; }
+}
+
+#sem-media-overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.25) 22%, rgba(0,0,0,.62) 52%, rgba(0,0,0,.96) 100%) !important;
+}
+.sem-media-caption #sem-scroll-prompt { margin-top: 8px !important; }
+@media (max-width: 767px) { .sem-media-caption { top: calc(50% + 200px); } }
+@media (max-width: 360px) { .sem-media-caption { top: calc(50% + 196px); } }

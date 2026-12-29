@@ -1,0 +1,18 @@
+EDITZMOTION ABOUT SECTION UPDATE
+
+The original ABOUT / ME opening scene has been restored.
+
+Scroll behavior:
+- Opens with the split ABOUT / ME title, centre artwork, BACKGROUND & VISION label and SCROLL TO EXPAND prompt.
+- Scrolling expands the artwork, clears the blurred layer, fades the ambient background and moves the title/caption outward.
+- The complete About information and both action links reveal in a staggered sequence.
+- The expanded card uses a taller layout on phone and tablet widths so the full text and buttons remain visible.
+
+Updated files:
+- index.html
+- site.css
+- scroll-expand-media.js
+
+All other portfolio assets and scripts are preserved from the supplied website ZIP.
+
+Deploy the complete editzmotion-site folder. Do not upload only index.html.

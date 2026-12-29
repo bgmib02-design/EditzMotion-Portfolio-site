@@ -736,7 +736,7 @@
                 id="sem-media-content"
                 class="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-7 md:p-9 pointer-events-none opacity-0 transition-all duration-300 select-none"
               ><!-- Top Perimeter: About Me -->
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/10 pb-3">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/10 pb-3" data-sem-reveal>
                   <h3 class="text-base sm:text-lg md:text-2xl font-black uppercase tracking-tight text-white max-w-xl">ABOUT ME</h3>
                   <span class="text-[10px] font-mono tracking-wider uppercase text-neutral-400 shrink-0">
                     NAVI MUMBAI, INDIA &bull; WORLDWIDE
@@ -750,24 +750,24 @@
                 <div class="pt-3 border-t border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
                   <div class="max-w-2xl space-y-2">
                     <div class="flex items-center gap-2">
-                      <span class="status-dot"></span>
-                      <span class="text-[9px] font-bold tracking-[0.18em] uppercase text-neutral-300">OPEN TO FULL-TIME OPPORTUNITIES &amp; FREELANCE PROJECTS</span>
+                      <span class="status-dot" data-sem-reveal></span>
+                      <span class="text-[9px] font-bold tracking-[0.18em] uppercase text-neutral-300" data-sem-reveal>OPEN TO FULL-TIME OPPORTUNITIES &amp; FREELANCE PROJECTS</span>
                     </div>
-                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300">
+                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300" data-sem-reveal>
                       I'm Tanmay Deolapure &mdash; a passionate Visual Designer, Video Editor, and Motion Graphics Artist who believes every frame has a story and every design has a purpose.
                     </p>
-                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300">
+                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300" data-sem-reveal>
                       I specialize in creating visually striking designs, engaging video content, cinematic edits, and motion graphics that bring ideas to life. With hands-on experience in Adobe Photoshop, Premiere Pro, and After Effects, I combine creativity with technical skills to craft visuals that stand out.
                     </p>
-                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300">
+                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300" data-sem-reveal>
                       From impactful social media creatives and brand visuals to dynamic reels and cinematic video edits, my focus is always on quality, detail, and delivering work that makes an impression.
                     </p>
-                    <p class="text-[9.5px] md:text-[10.5px] font-black uppercase tracking-[0.14em] text-white pt-0.5">
+                    <p class="text-[9.5px] md:text-[10.5px] font-black uppercase tracking-[0.14em] text-white pt-0.5" data-sem-reveal>
                       I don't just create visuals. I create experiences that leave a lasting impression.
                     </p>
                   </div>
 
-                  <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0">
+                  <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0" data-sem-reveal>
                     <a href="javascript:void(0)" onclick="openContactModal()" class="pointer-events-auto px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition-all duration-200 inline-flex items-center gap-2">
                       <span>GET IN TOUCH</span>
                       <svg class="w-3.5 h-3.5 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -782,8 +782,10 @@
               </div>
             </div>
 
+          </div>
+
             <!-- Card Subtitles (Translate Outward) -->
-            <div class="flex flex-col items-center text-center relative z-10 mt-4 pointer-events-none">
+            <div class="flex flex-col items-center text-center relative z-10 mt-4 pointer-events-none sem-media-caption">
               <p id="sem-date" class="text-xl md:text-2xl text-neutral-300 font-semibold tracking-wider uppercase transition-none drop-shadow">
                 BACKGROUND &amp; VISION
               </p>
@@ -791,7 +793,6 @@
                 SCROLL TO EXPAND
               </p>
             </div>
-          </div>
 
           <!-- Splitting Title Header (ABOUT translates left, ME translates right) -->
           <div class="flex items-center justify-center text-center gap-2 sm:gap-4 w-full relative z-10 pointer-events-none flex-col" style="will-change: transform; backface-visibility: hidden;">
@@ -1000,7 +1001,7 @@
       
       <!-- Availability label -->
       <div class="footer-reveal-item footer-delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-[9px] font-bold tracking-[0.18em] uppercase text-neutral-300 mb-8">
-        <span class="status-dot"></span>
+        <span class="status-dot" data-sem-reveal></span>
         <span>OPEN TO FULL-TIME OPPORTUNITIES &amp; FREELANCE PROJECTS</span>
       </div>
 
