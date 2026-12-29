@@ -1,122 +1,108 @@
-// EditzMotion About scroll expansion — scroll-scrubbed, responsive and accessible.
+// EditzMotion About: scroll-controlled expansion with crisp, blur-free reveals.
 export function initScrollExpandMedia() {
   const section = document.getElementById('about');
   if (!section) return;
 
-  const bgImg = document.getElementById('sem-bg-img');
-  const mediaContainer = document.getElementById('sem-media-container');
-  const mediaBlur = document.getElementById('sem-media-blur');
-  const mediaPortrait = document.getElementById('sem-media-portrait');
-  const mediaOverlay = document.getElementById('sem-media-overlay');
-  const titleFirst = document.getElementById('sem-title-first');
-  const titleRest = document.getElementById('sem-title-rest');
-  const dateTag = document.getElementById('sem-date');
-  const scrollPrompt = document.getElementById('sem-scroll-prompt');
-  const mediaContent = document.getElementById('sem-media-content');
-  const revealItems = mediaContent ? [...mediaContent.querySelectorAll('[data-sem-reveal]')] : [];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    if (mediaContent) { mediaContent.style.opacity = '1'; mediaContent.style.pointerEvents = 'auto'; mediaContent.setAttribute('aria-hidden', 'false'); }
-    if (mediaPortrait) mediaPortrait.style.opacity = '1';
-    if (mediaContainer) { mediaContainer.style.width = 'min(94vw, 1100px)'; mediaContainer.style.height = 'auto'; }
+  const media = document.getElementById('sem-media-container');
+  const light = document.getElementById('sem-media-img');
+  const portrait = document.getElementById('sem-media-portrait');
+  const titleAbout = document.getElementById('sem-title-first');
+  const titleMe = document.getElementById('sem-title-rest');
+  const content = document.getElementById('sem-media-content');
+  const ambient = section.querySelector('.em-about-ambient');
+  const revealItems = content ? [...content.querySelectorAll('[data-about-reveal]')] : [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reducedMotion) {
+    if (content) { content.style.opacity = '1'; content.style.pointerEvents = 'auto'; content.setAttribute('aria-hidden', 'false'); }
+    if (light) light.style.opacity = '0';
+    if (portrait) portrait.style.opacity = '1';
     return;
   }
 
-  let rafScheduled = false;
-  let viewportWidth = window.innerWidth;
-  let viewportHeight = window.innerHeight;
-  const clamp = (v, min=0, max=1) => Math.min(max, Math.max(min, v));
-  const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+  const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
+  let framePending = false;
 
-  function applyFrame(rawProgress) {
-    const progress = smooth(rawProgress);
-    const isMobile = viewportWidth <= 767;
-    const startW = isMobile ? Math.min(280, viewportWidth * .82) : 300;
-    const startH = isMobile ? 350 : 400;
-    const endW = isMobile
-      ? viewportWidth * .94
-      : Math.min(viewportWidth * .94, viewportHeight * .74 * (1024 / 546), 1320);
-    const endH = isMobile
-      ? viewportHeight * .90
+  function paint() {
+    framePending = false;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const mobile = vw <= 767;
+    const rect = section.getBoundingClientRect();
+    const scrollTrack = Math.max(1, section.offsetHeight - vh);
+    const raw = clamp(Math.max(0, -rect.top) / (scrollTrack * 0.90));
+    const progress = smooth(raw);
+
+    const startW = mobile ? Math.min(280, vw * 0.84) : 300;
+    const startH = mobile ? 350 : 400;
+    const endW = mobile
+      ? vw * 0.94
+      : Math.min(vw * 0.94, vh * 0.78 * (1024 / 546), 1320);
+    const endH = mobile
+      ? Math.min(vh * 0.92, 820)
       : endW / (1024 / 546);
+    const width = startW + progress * (endW - startW);
+    const height = startH + progress * (endH - startH);
 
-    const currentW = startW + progress * (endW - startW);
-    const currentH = startH + progress * (endH - startH);
-    const textTravel = (rawProgress * (isMobile ? 130 : 150)).toFixed(1);
+    if (media) {
+      media.style.width = `${width.toFixed(1)}px`;
+      media.style.height = `${height.toFixed(1)}px`;
+      media.style.borderRadius = `${(18 - progress * 4).toFixed(1)}px`;
+      media.style.borderColor = `rgba(255,255,255,${(0.36 - progress * 0.16).toFixed(3)})`;
+    }
 
-    if (mediaContainer) {
-      mediaContainer.style.width = `${currentW.toFixed(1)}px`;
-      mediaContainer.style.height = `${currentH.toFixed(1)}px`;
-      mediaContainer.style.borderColor = `rgba(255,255,255,${(.32 - progress * .17).toFixed(3)})`;
-      mediaContainer.style.borderRadius = `${(20 - progress * 3).toFixed(1)}px`;
+    // Switch from the intro artwork to the clear portrait without any blur layer.
+    const portraitProgress = smooth((raw - 0.14) / 0.48);
+    if (light) {
+      light.style.opacity = String(1 - portraitProgress);
+      light.style.transform = `scale(${(1.015 + progress * 0.025).toFixed(3)}) translateZ(0)`;
     }
-    if (bgImg) bgImg.style.opacity = String(clamp(1 - rawProgress * 1.45));
-    if (mediaBlur) {
-      const blurOpacity = clamp(1 - rawProgress * 2.1);
-      mediaBlur.style.opacity = String(blurOpacity);
-      mediaBlur.style.visibility = blurOpacity <= .015 ? 'hidden' : 'visible';
+    if (portrait) {
+      portrait.style.opacity = String(portraitProgress);
+      portrait.style.transform = `scale(${(1.075 - portraitProgress * 0.075).toFixed(3)}) translateZ(0)`;
     }
-    if (mediaPortrait) {
-      const portraitProgress = smooth((rawProgress - .12) / .58);
-      mediaPortrait.style.opacity = String(portraitProgress);
-      mediaPortrait.style.transform = `scale(${(1.08 - portraitProgress * .08).toFixed(3)}) translateZ(0)`;
-    }
-    if (mediaOverlay) mediaOverlay.style.opacity = String(.92 - progress * .16);
+    if (ambient) ambient.style.opacity = String(clamp(1 - raw * 1.5));
 
-    const titleOpacity = clamp(1 - rawProgress * 1.72);
-    if (titleFirst) {
-      titleFirst.style.transform = `translateX(-${textTravel}vw)`;
-      titleFirst.style.opacity = String(titleOpacity);
-      titleFirst.style.filter = `blur(${(rawProgress * 5).toFixed(1)}px)`;
+    // The title separates and exits cleanly; no blur is applied to the text.
+    const titleOpacity = clamp(1 - raw * 1.8);
+    const travel = raw * (mobile ? 112 : 145);
+    if (titleAbout) {
+      titleAbout.style.transform = `translateX(-${travel.toFixed(1)}vw)`;
+      titleAbout.style.opacity = String(titleOpacity);
     }
-    if (titleRest) {
-      titleRest.style.transform = `translateX(${textTravel}vw)`;
-      titleRest.style.opacity = String(titleOpacity);
-      titleRest.style.filter = `blur(${(rawProgress * 5).toFixed(1)}px)`;
+    if (titleMe) {
+      titleMe.style.transform = `translateX(${travel.toFixed(1)}vw)`;
+      titleMe.style.opacity = String(titleOpacity);
     }
-    const captionOpacity = clamp(1 - rawProgress * 3.0);
-    if (dateTag) { dateTag.style.transform = `translateX(-${textTravel}vw)`; dateTag.style.opacity = String(captionOpacity); }
-    if (scrollPrompt) { scrollPrompt.style.transform = `translateX(${textTravel}vw)`; scrollPrompt.style.opacity = String(captionOpacity); }
 
-    const revealStart = .77;
-    const revealSpan = .18;
-    const containerOpacity = clamp((rawProgress - revealStart) / .12);
-    if (mediaContent) {
-      mediaContent.style.opacity = String(containerOpacity);
-      mediaContent.style.transform = `translateY(${((1 - containerOpacity) * 16).toFixed(1)}px)`;
-      const canInteract = rawProgress >= .96;
-      mediaContent.style.pointerEvents = canInteract ? 'auto' : 'none';
-      mediaContent.setAttribute('aria-hidden', canInteract ? 'false' : 'true');
+    // Reference-style headline and information panel appear after the image expands.
+    const panelProgress = clamp((raw - 0.69) / 0.20);
+    if (content) {
+      content.style.opacity = String(panelProgress);
+      content.style.transform = `translateY(${((1 - panelProgress) * 18).toFixed(1)}px)`;
+      const interactive = raw >= 0.94;
+      content.style.pointerEvents = interactive ? 'auto' : 'none';
+      content.setAttribute('aria-hidden', interactive ? 'false' : 'true');
     }
+
     revealItems.forEach((item, index) => {
-      const itemStart = revealStart + index * .026;
-      const itemProgress = clamp((rawProgress - itemStart) / revealSpan);
+      const itemProgress = clamp((raw - (0.71 + index * 0.032)) / 0.15);
       item.style.opacity = String(itemProgress);
-      item.style.transform = `translateY(${((1 - itemProgress) * 13).toFixed(1)}px)`;
-      item.style.filter = `blur(${((1 - itemProgress) * 4).toFixed(1)}px)`;
+      item.style.transform = `translateY(${((1 - itemProgress) * 12).toFixed(1)}px)`;
     });
   }
 
-  function renderFrame() {
-    rafScheduled = false;
-    viewportWidth = window.innerWidth;
-    viewportHeight = window.innerHeight;
-    const rect = section.getBoundingClientRect();
-    const totalDist = section.offsetHeight - viewportHeight;
-    if (totalDist <= 0) return;
-    const scrolled = Math.max(0, -rect.top);
-    const rawRatio = clamp(scrolled / (totalDist * .9));
-    applyFrame(rawRatio);
-  }
-  function onScroll() {
-    if (!rafScheduled) {
-      rafScheduled = true;
-      requestAnimationFrame(renderFrame);
+  function requestPaint() {
+    if (!framePending) {
+      framePending = true;
+      requestAnimationFrame(paint);
     }
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  renderFrame();
+
+  window.addEventListener('scroll', requestPaint, { passive: true });
+  window.addEventListener('resize', requestPaint, { passive: true });
+  paint();
 }
 
 if (document.readyState === 'loading') {

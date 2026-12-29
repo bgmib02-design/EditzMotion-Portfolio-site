@@ -1,11 +1,10 @@
-EDITZMOTION ABOUT SECTION UPDATE
+EDITZMOTION ABOUT SECTION — FINAL REVIEW BUILD
 
-What changed:
-- Preserved the original ABOUT / ME intro screen and scroll-to-expand sequence.
-- On scroll, the centered artwork expands into a wide editorial portrait layout inspired by the supplied reference screenshot.
-- Added a top editorial headline/location strip, portrait crossfade, dark glass information card, staggered text reveal, and two calls to action.
-- Mobile uses a taller expanded card so the full biography and buttons remain visible.
-- Only the About section markup, scoped About CSS, and scroll-expand-media.js were changed. Other portfolio sections and assets were kept.
+- Keeps the initial ABOUT / ME intro screen.
+- On scroll, the small image expands into a wide portrait layout inspired by the supplied Baljyot reference screenshot.
+- The expanded layout has a top headline/location strip and a solid dark information card with the complete original About copy and both CTAs.
+- Removed the BACKGROUND & VISION and SCROLL TO EXPAND captions.
+- Removed all blur layers and blur animations. Motion uses size, position, opacity and staggered text reveals only.
+- Preserves the website's other sections and assets.
 
-Preview:
-Open the standalone editzmotion-about-preview.html supplied alongside this ZIP. Scroll the page to scrub the expansion animation.
+Standalone preview: editzmotion-about-preview.html (open in a browser and scroll through the About section).
