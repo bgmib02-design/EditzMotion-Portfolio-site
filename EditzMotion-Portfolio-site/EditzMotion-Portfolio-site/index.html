@@ -686,129 +686,65 @@
     })();
   </script>
 
-  <!-- BEGIN: About Section (ScrollExpandMedia Component) -->
-  <section class="relative w-full bg-[#0D0D0D] text-white" id="about" style="min-height: 200vh;">
-    <div class="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col items-center justify-start z-10">
-      <!-- Background Ambient with dynamic opacity: 1 - scrollProgress (Previous Starry Night Castle Background) -->
-      <div id="sem-bg-img" class="absolute inset-0 z-0 h-full w-full pointer-events-none transition-opacity duration-150 ease-out" style="will-change: opacity; transform: translateZ(0);">
-        <img
-          src="assets/about_starry_castle_hq.jpg"
-          alt="Monochrome starry night castle artwork"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-black/25"></div>
+  <!-- BEGIN: About Section — editorial scroll expansion -->
+  <section id="about" class="editz-about" aria-label="About Tanmay Deolapure">
+    <div class="editz-about-sticky">
+      <div id="sem-bg-img" class="editz-about-ambient" aria-hidden="true">
+        <img src="assets/about_starry_castle_hq.jpg" alt="" />
+        <span></span>
       </div>
 
-      <!-- Centered Interactive Stage Container (Exact from React Component) -->
-      <div class="container mx-auto flex flex-col items-center justify-start relative z-10 w-full h-full">
-        <div class="flex flex-col items-center justify-center w-full h-[100dvh] relative">
-          
-          <!-- Expanding Media Card (Closed state: 300px x 400px, expands on scroll) -->
-          <div
-            id="sem-media-container"
-            class="absolute z-0 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-2xl overflow-hidden shadow-2xl transition-none bg-[#07090E]"
-            style="width: 300px; height: 400px; max-width: 95vw; max-height: 85vh; box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9); border: 1px solid rgba(255,255,255,0.35); will-change: width, height; backface-visibility: hidden;"
-          >
-            <!-- Media Image Container: fits 100% of the box without any letterboxing or cropping -->
-            <div class="relative w-full h-full overflow-hidden rounded-xl flex items-center justify-center bg-[#07090E]">
-              <!-- Crisp Base Image (GPU accelerated) -->
-              <img
-                id="sem-media-img"
-                src="assets/about_floating_light_hq.png"
-                alt="Figure standing in a beam of light"
-                class="w-full h-full object-cover rounded-xl transition-none"
-                style="transform: scale(1.02) translateZ(0); transform-origin: center; backface-visibility: hidden;"
-              />
-              <!-- Pre-blurred Layer for 120 FPS GPU-accelerated Unblur (fades out opacity smoothly on scroll) -->
-              <img
-                id="sem-media-blur"
-                src="assets/about_floating_light_hq.png"
-                alt=""
-                aria-hidden="true"
-                class="absolute inset-0 w-full h-full object-cover rounded-xl transition-none pointer-events-none"
-                style="filter: blur(18px); transform: scale(1.08) translateZ(0); transform-origin: center; opacity: 1; will-change: opacity; backface-visibility: hidden;"
-              />
-              <!-- Subtle Gradient Overlay: protects top/bottom legibility while keeping the center 100% transparent -->
-              <div id="sem-media-overlay" class="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black/85 rounded-xl transition-opacity duration-150 pointer-events-none"></div>
+      <div class="editz-about-stage">
+        <div id="sem-media-container" class="editz-about-media" aria-label="About Me scroll reveal">
+          <div class="editz-about-image-wrap">
+            <img id="sem-media-img" class="editz-about-light" src="assets/about_floating_light_hq.png" alt="A figure standing in a beam of light" />
+            <img id="sem-media-portrait" class="editz-about-portrait" src="assets/hero_portrait.png" alt="Tanmay Deolapure portrait" />
+            <img id="sem-media-blur" class="editz-about-blur" src="assets/about_floating_light_hq.png" alt="" aria-hidden="true" />
+            <div id="sem-media-overlay" class="editz-about-image-shade"></div>
+          </div>
 
-              <!-- Minimal Aesthetic About Info - Perimeter Layout with Empty Center -->
-              <div
-                id="sem-media-content"
-                class="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-7 md:p-9 pointer-events-none opacity-0 transition-all duration-300 select-none"
-              ><!-- Top Perimeter: About Me -->
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/10 pb-3" data-sem-reveal>
-                  <h3 class="text-base sm:text-lg md:text-2xl font-black uppercase tracking-tight text-white max-w-xl">ABOUT ME</h3>
-                  <span class="text-[10px] font-mono tracking-wider uppercase text-neutral-400 shrink-0">
-                    NAVI MUMBAI, INDIA &bull; WORLDWIDE
-                  </span>
-                </div>
+          <div id="sem-media-content" class="editz-about-content" aria-hidden="true">
+            <div class="editz-about-topline" data-sem-reveal>
+              <p>CREATIVE THINKING. PRECISE EDITING. VISUAL IMPACT.</p>
+              <span>BASED IN NAVI MUMBAI <i>•</i> OPEN WORLDWIDE</span>
+            </div>
 
-                <!-- Center Zone: open view of the artwork -->
-                <div class="flex-1 pointer-events-none min-h-[70px] md:min-h-[110px]"></div>
+            <div class="editz-about-glass">
+              <div class="editz-about-glass-heading" data-sem-reveal>
+                <span class="editz-about-kicker">DISCIPLINE &amp; CRAFT</span>
+                <span class="editz-about-specialisms">VIDEO EDITING <i>•</i> MOTION GRAPHICS <i>•</i> 2D ANIMATION <i>•</i> 3D ANIMATION</span>
+              </div>
 
-                <!-- Bottom Perimeter: availability, about copy & CTAs -->
-                <div class="pt-3 border-t border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                  <div class="max-w-2xl space-y-2">
-                    <div class="flex items-center gap-2">
-                      <span class="status-dot" data-sem-reveal></span>
-                      <span class="text-[9px] font-bold tracking-[0.18em] uppercase text-neutral-300" data-sem-reveal>OPEN TO FULL-TIME OPPORTUNITIES &amp; FREELANCE PROJECTS</span>
-                    </div>
-                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300" data-sem-reveal>
-                      I'm Tanmay Deolapure &mdash; a passionate Visual Designer, Video Editor, and Motion Graphics Artist who believes every frame has a story and every design has a purpose.
-                    </p>
-                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300" data-sem-reveal>
-                      I specialize in creating visually striking designs, engaging video content, cinematic edits, and motion graphics that bring ideas to life. With hands-on experience in Adobe Photoshop, Premiere Pro, and After Effects, I combine creativity with technical skills to craft visuals that stand out.
-                    </p>
-                    <p class="text-[10.5px] md:text-[11.5px] leading-relaxed text-neutral-300" data-sem-reveal>
-                      From impactful social media creatives and brand visuals to dynamic reels and cinematic video edits, my focus is always on quality, detail, and delivering work that makes an impression.
-                    </p>
-                    <p class="text-[9.5px] md:text-[10.5px] font-black uppercase tracking-[0.14em] text-white pt-0.5" data-sem-reveal>
-                      I don't just create visuals. I create experiences that leave a lasting impression.
-                    </p>
-                  </div>
+              <div class="editz-about-copy">
+                <p data-sem-reveal>I'm Tanmay Deolapure — a Visual Designer, Video Editor and Motion Graphics Artist who believes every frame has a story and every design has a purpose.</p>
+                <p data-sem-reveal>I create visually striking designs, engaging video content, cinematic edits and motion graphics. Using Adobe Photoshop, Premiere Pro and After Effects, I combine creativity with technical skill to make visuals stand out.</p>
+                <p data-sem-reveal>From social media creatives and brand visuals to dynamic reels and cinematic edits, I focus on quality, detail and work that makes an impression.</p>
+                <p class="editz-about-tagline" data-sem-reveal>I DON'T JUST CREATE VISUALS. I CREATE EXPERIENCES THAT LEAVE A LASTING IMPRESSION.</p>
+              </div>
 
-                  <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0" data-sem-reveal>
-                    <a href="javascript:void(0)" onclick="openContactModal()" class="pointer-events-auto px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition-all duration-200 inline-flex items-center gap-2">
-                      <span>GET IN TOUCH</span>
-                      <svg class="w-3.5 h-3.5 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
-                      </svg>
-                    </a>
-                    <a href="#services" class="pointer-events-auto px-5 py-2.5 rounded-full border border-neutral-500 hover:border-white text-white text-xs font-bold tracking-wider uppercase transition-all duration-200">
-                      SERVICES
-                    </a>
-                  </div>
-                </div>
+              <div class="editz-about-actions" data-sem-reveal>
+                <a href="javascript:void(0)" onclick="openContactModal()" class="editz-about-button editz-about-button-light">
+                  GET IN TOUCH <span aria-hidden="true">↗</span>
+                </a>
+                <a href="#services" class="editz-about-button editz-about-button-outline">EXPLORE SERVICES</a>
               </div>
             </div>
-
           </div>
+        </div>
 
-            <!-- Card Subtitles (Translate Outward) -->
-            <div class="flex flex-col items-center text-center relative z-10 mt-4 pointer-events-none sem-media-caption">
-              <p id="sem-date" class="text-xl md:text-2xl text-neutral-300 font-semibold tracking-wider uppercase transition-none drop-shadow">
-                BACKGROUND &amp; VISION
-              </p>
-              <p id="sem-scroll-prompt" class="text-neutral-400 font-medium text-xs tracking-widest uppercase transition-none mt-1 drop-shadow">
-                SCROLL TO EXPAND
-              </p>
-            </div>
+        <div class="editz-about-caption" aria-hidden="true">
+          <p id="sem-date">BACKGROUND &amp; VISION</p>
+          <p id="sem-scroll-prompt">SCROLL TO EXPAND</p>
+        </div>
 
-          <!-- Splitting Title Header (ABOUT translates left, ME translates right) -->
-          <div class="flex items-center justify-center text-center gap-2 sm:gap-4 w-full relative z-10 pointer-events-none flex-col" style="will-change: transform; backface-visibility: hidden;">
-            <h2 id="sem-title-first" class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight transition-none drop-shadow-2xl" style="will-change: transform, opacity;">
-              ABOUT
-            </h2>
-            <h2 id="sem-title-rest" class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight transition-none drop-shadow-2xl" style="will-change: transform, opacity;">
-              ME
-            </h2>
-          </div>
-
+        <div class="editz-about-title" aria-hidden="true">
+          <h2 id="sem-title-first">ABOUT</h2>
+          <h2 id="sem-title-rest">ME</h2>
         </div>
       </div>
     </div>
   </section>
-  <!-- END: About Section (ScrollExpandMedia Component) -->
+  <!-- END: About Section — editorial scroll expansion -->
 
 
   <!-- BEGIN: Featured Project Section -->
@@ -1001,7 +937,7 @@
       
       <!-- Availability label -->
       <div class="footer-reveal-item footer-delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-[9px] font-bold tracking-[0.18em] uppercase text-neutral-300 mb-8">
-        <span class="status-dot" data-sem-reveal></span>
+        <span class="status-dot"></span>
         <span>OPEN TO FULL-TIME OPPORTUNITIES &amp; FREELANCE PROJECTS</span>
       </div>
 
